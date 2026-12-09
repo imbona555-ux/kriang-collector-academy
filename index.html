@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRIANG COLLECTOR ACADEMY | ศูนย์ฝึกอบรมนักเจรจามืออาชีพ</title>
+    <!-- Google Fonts: Prompt, Sarabun, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                        heading: ['Prompt', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        royalDark: '#121216',
+                        royalPurple: '#24173D',
+                        royalAccent: '#4C1D95',
+                        royalVivid: '#7C3AED',
+                        goldPrimary: '#D4AF37',
+                        goldLight: '#F59E0B',
+                        goldBright: '#FCD34D',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.22)',
+                        'gold-glow-strong': '0 0 28px rgba(245, 158, 11, 0.4)',
+                        'purple-glow': '0 10px 30px -10px rgba(124, 58, 237, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(76, 29, 149, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.1) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #FCD34D 0%, #D4AF37 50%, #B45309 100%);
+        }
+        .gold-gradient-bg:hover {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FCD34D 45%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .luxury-card {
+            background-color: #121216;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .luxury-card:hover {
+            border-color: rgba(252, 211, 77, 0.55);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.16);
+        }
+        .certificate-pattern {
+            background-color: #120E1D;
+            background-image: radial-gradient(#D4AF37 0.65px, transparent 0.65px), radial-gradient(#4C1D95 0.65px, #120E1D 0.65px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeCard 0.4s ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E2347;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldPrimary selection:text-obsidian overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- LOGIN GATE OVERLAY (ACCESS CODE REQUIRED)  -->
+    <!-- ========================================== -->
+    <div id="login-gate-overlay" class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+        <div class="max-w-md w-full luxury-card rounded-3xl p-7 sm:p-9 shadow-purple-glow border-goldPrimary/40 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-52 h-52 bg-royalVivid/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-goldPrimary/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-6">
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient-bg flex items-center justify-center text-obsidian mx-auto shadow-gold-glow-strong">
+                        <i class="fa-solid fa-crown text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-goldBright">AUTHORIZED ACCESS ONLY</span>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold gold-text-gradient mt-1">KRIANG COLLECTOR ACADEMY</h1>
+                        <p class="text-slate-400 text-sm mt-1">ระบบฝึกอบรมนักเจรจามืออาชีพ • กรุณากรอกรหัสผ่านเข้าสู่ระบบ</p>
+                    </div>
+                </div>
+
+                <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="login-agent-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            <i class="fa-solid fa-user-tie text-goldPrimary mr-1.5"></i>ชื่อพนักงาน / ชื่อเล่น (สำหรับแสดงในระบบ & เกียรติบัตร)
+                        </label>
+                        <input type="text" id="login-agent-name" placeholder="เช่น คุณเกรียง / Agent 01" required
+                            class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="login-access-code" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            <i class="fa-solid fa-key text-goldPrimary mr-1.5"></i>รหัสผ่านเข้าใช้งาน (Access Code)
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="login-access-code" placeholder="กรอกรหัสเข้าอบรม..." required
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl pl-4 pr-11 py-3 text-sm text-white placeholder-slate-500 focus:outline-none tracking-wider">
+                            <button type="button" onclick="toggleLoginPasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-goldBright">
+                                <i id="login-eye-icon" class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <p id="login-error-msg" class="hidden text-xs text-rose-400 mt-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง</span>
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full gold-gradient-bg text-obsidian font-heading font-bold py-3.5 rounded-xl shadow-gold-glow hover:shadow-gold-glow-strong transition-all flex items-center justify-center gap-2 text-base">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>เข้าสู่ระบบฝึกอบรม</span>
+                    </button>
+                </form>
+
+                <div class="bg-royalPurple/40 border border-goldPrimary/20 rounded-xl p-3.5 text-center space-y-1">
+                    <p class="text-xs text-slate-300">
+                        <i class="fa-solid fa-circle-info text-goldBright mr-1"></i>
+                        รหัสสำหรับทดลองเข้าใช้งาน: <code class="px-2 py-0.5 rounded bg-obsidian text-goldBright font-bold select-all">KRIANG2026</code>
+                    </p>
+                    <p class="text-[11px] text-slate-400">ผู้ดูแลระบบสามารถเปลี่ยนรหัสผ่านได้ที่ตัวแปร <code class="text-purple-300">ACADEMY_ACCESS_CODES</code> ในโค้ด</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-goldPrimary/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#overview" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl gold-gradient-bg flex items-center justify-center text-obsidian shadow-gold-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-sm sm:text-base xl:text-lg tracking-wider gold-text-gradient block leading-none">KRIANG COLLECTOR ACADEMY</span>
+                        <span class="text-[10px] sm:text-xs text-slate-400 tracking-widest uppercase">Elite Negotiation Portal</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-1">
+                    <a href="#module-smartsmile" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-goldBright hover:bg-royalPurple/50 transition-colors">Smart Smile & 4C</a>
+                    <a href="#module-steps" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">5 ขั้นตอน</a>
+                    <a href="#module-scripts" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">สคริปต์</a>
+                    <a href="#module-voice" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-goldBright bg-royalPurple/40 border border-goldPrimary/30 hover:bg-royalPurple/70 transition-colors">
+                        <i class="fa-solid fa-microphone-lines mr-1"></i>ฝึกพูด
+                    </a>
+                    <a href="#module-cardgame" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-goldBright bg-royalPurple/40 border border-goldPrimary/30 hover:bg-royalPurple/70 transition-colors">
+                        <i class="fa-solid fa-gamepad mr-1"></i>เกมการ์ด
+                    </a>
+                    <a href="#module-audiocases" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-goldBright bg-royalPurple/40 border border-goldPrimary/30 hover:bg-royalPurple/70 transition-colors">
+                        <i class="fa-solid fa-headphones mr-1"></i>คลิปเสียงจริง
+                    </a>
+                    <a href="#module-media" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">วิดีโอ & บทความ</a>
+                    <a href="#module-compliance" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">กฎหมาย</a>
+                    <a href="#module-quiz" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">Quiz</a>
+                    <a href="#module-kpi" class="nav-link px-2 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-goldBright hover:bg-royalPurple/50 transition-colors">KPI</a>
+                </nav>
+
+                <!-- User Info, Progress Pill, Logout & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="hidden md:flex items-center gap-2 bg-royalDark border border-goldPrimary/30 px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-award text-goldBright text-xs"></i>
+                        <span id="progress-percent-text" class="text-xs font-bold text-goldBright">0%</span>
+                    </div>
+
+                    <div class="hidden sm:flex items-center gap-2 bg-royalPurple/50 border border-goldPrimary/30 px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-user-check text-goldBright text-xs"></i>
+                        <span id="header-agent-name" class="text-xs font-semibold text-white max-w-[110px] truncate">Agent</span>
+                        <button onclick="handleLogout()" title="ออกจากระบบ" class="text-slate-400 hover:text-rose-400 ml-1 transition-colors">
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        </button>
+                    </div>
+
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="xl:hidden p-2.5 rounded-xl bg-royalDark border border-goldPrimary/30 text-goldBright hover:bg-royalPurple transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Progress Bar -->
+        <div class="w-full h-1 bg-royalDark">
+            <div id="global-progress-bar" class="h-full gold-gradient-bg transition-all duration-500 ease-out" style="width: 0%;"></div>
+        </div>
+
+        <!-- Mobile / Tablet Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-royalDark border-b border-goldPrimary/30 px-4 pt-2 pb-4 space-y-1">
+            <div class="flex items-center justify-between px-3 py-2 mb-2 bg-obsidian/70 rounded-xl border border-goldPrimary/20 sm:hidden">
+                <span class="text-xs text-goldBright font-semibold"><i class="fa-solid fa-user-tie mr-1.5"></i><span id="mobile-agent-name">Agent</span></span>
+                <button onclick="handleLogout()" class="text-xs text-rose-400 font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+                </button>
+            </div>
+            <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">ภาพรวมหลักสูตร</a>
+            <a href="#module-smartsmile" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-goldBright hover:bg-royalPurple">1. แนวคิด Smart Smile & 4C Framework</a>
+            <a href="#module-steps" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">2. 5 ขั้นตอนการเจรจา</a>
+            <a href="#module-scripts" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">3. คลังบทสนทนา & แก้ข้อโต้แย้ง</a>
+            <a href="#module-voice" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-goldBright hover:bg-royalPurple">4. โหมด Roleplay ฝึกพูดด้วยเสียง</a>
+            <a href="#module-cardgame" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-goldBright hover:bg-royalPurple">5. เกมการ์ดจับคู่สถานการณ์ Roleplay</a>
+            <a href="#module-audiocases" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-goldBright hover:bg-royalPurple">6. คลังคลิปเสียงเจรจาจริง (Real Call Cases)</a>
+            <a href="#module-media" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">7. คลังวิดีโอ & บทความความรู้</a>
+            <a href="#module-compliance" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">8. กฎหมาย & ข้อควรระวัง PDPA</a>
+            <a href="#module-quiz" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">9. แบบทดสอบ Roleplay & เกียรติบัตร</a>
+            <a href="#module-kpi" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-royalPurple hover:text-goldBright">10. KPI & คำนวณเป้าหมายรายวัน</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- HERO SECTION -->
+        <section id="overview" class="relative rounded-3xl overflow-hidden luxury-card p-6 sm:p-10 lg:p-14 shadow-purple-glow">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-royalAccent/35 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-goldPrimary/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royalPurple/80 border border-goldPrimary/40 text-goldBright text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+                        KRIANG COLLECTOR ACADEMY • หลักสูตรปั้นนักเจรจามืออาชีพ
+                    </div>
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+                        ยกระดับทักษะนักเจรจาหนี้ <br>
+                        <span class="gold-text-gradient">(Professional Debt Collector)</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        เรียนรู้ครบวงจรตั้งแต่โครงสร้างการเจรจา 5 ขั้นตอน ฝึกพูดโต้ตอบด้วยเสียงจริง (Voice Roleplay) เล่นเกมการ์ดจับคู่สถานการณ์ ศึกษาคลังวิดีโอความรู้ และสอบรับเกียรติบัตรรับรองมาตรฐาน
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+                        <a href="#module-smartsmile" onclick="markModuleVisited('smartsmile')" class="gold-gradient-bg text-obsidian font-heading font-bold px-6 py-3.5 rounded-xl shadow-gold-glow hover:shadow-gold-glow-strong transition-all flex items-center gap-2.5 text-sm sm:text-base">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                            <span>เริ่มเรียน Smart Smile & 4C</span>
+                        </a>
+                        <a href="#module-audiocases" onclick="markModuleVisited('audiocases')" class="px-5 py-3.5 rounded-xl bg-royalPurple/70 hover:bg-royalPurple border border-goldPrimary/40 text-goldBright font-medium transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>ฟังคลิปเสียงเจรจาจริง</span>
+                        </a>
+                        <a href="#module-voice" onclick="markModuleVisited('voice')" class="px-5 py-3.5 rounded-xl bg-obsidian/80 hover:bg-royalDark border border-goldPrimary/30 text-slate-200 font-medium transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-microphone-lines text-goldBright"></i>
+                            <span>ฝึกพูด Roleplay</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Objectives Cards -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <div class="bg-obsidian/75 border border-goldPrimary/25 rounded-2xl p-5 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-royalPurple flex items-center justify-center text-goldBright shrink-0 border border-goldPrimary/30">
+                            <i class="fa-solid fa-microphone-lines text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-white text-base sm:text-lg">Voice Roleplay Simulator</h3>
+                            <p class="text-slate-400 text-sm mt-1">ฟังเสียงจำลองลูกค้าและฝึกพูดโต้ตอบผ่านไมโครโฟน พร้อมระบบวิเคราะห์คีย์เวิร์ดสำคัญอัตโนมัติ</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/75 border border-goldPrimary/25 rounded-2xl p-5 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-royalPurple flex items-center justify-center text-goldBright shrink-0 border border-goldPrimary/30">
+                            <i class="fa-solid fa-layer-group text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-white text-base sm:text-lg">Scenario Matching Card Game</h3>
+                            <p class="text-slate-400 text-sm mt-1">เกมการ์ดฝึกไหวพริบ จับคู่สถานการณ์ข้อโต้แย้งของลูกค้ากับประโยคปิดการเจรจาที่ถูกต้อง</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/75 border border-goldPrimary/25 rounded-2xl p-5 flex items-start gap-4 sm:col-span-2 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-xl bg-royalPurple flex items-center justify-center text-goldBright shrink-0 border border-goldPrimary/30">
+                            <i class="fa-solid fa-scale-balanced text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-white text-base sm:text-lg">จริยธรรม & พ.ร.บ. ทวงถามหนี้ 100%</h3>
+                            <p class="text-slate-400 text-sm mt-1">ปฏิบัติตามกรอบกฎหมายและ PDPA อย่างเคร่งครัด ลดข้อร้องเรียนและสร้างภาพลักษณ์มืออาชีพ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FOUNDATION MODULE: SMART SMILE & 4C COMMUNICATION         -->
+        <!-- ========================================================= -->
+        <section id="module-smartsmile" class="scroll-mt-24 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">FOUNDATION PILLARS • SMART SMILE & 4C</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">หัวใจการสื่อสาร: Smart Smile & 4C Framework</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md leading-relaxed">ลูกค้ามองไม่เห็นใบหน้าของเราผ่านโทรศัพท์ แต่ <span class="text-goldBright font-semibold">"รอยยิ้มและทัศนคติส่งผ่านน้ำเสียงได้เสมอ"</span></p>
+            </div>
+
+            <!-- PART A: SMART SMILE INTERACTIVE PILLARS -->
+            <div class="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-purple-glow space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-goldPrimary/20 pb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl gold-gradient-bg text-obsidian flex items-center justify-center text-2xl shrink-0 shadow-gold-glow">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">หลักการ <span class="gold-text-gradient">SMART SMILE</span> (ยิ้มผ่านน้ำเสียง)</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">คลิกเลือกตัวอักษร S - M - A - R - T เพื่อดูเทคนิคการคุมโทนเสียงและการปรับสรีระการพูด</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-royalPurple border border-goldPrimary/35 text-goldBright text-xs font-semibold self-start sm:self-auto">
+                        5 องค์ประกอบน้ำเสียงมืออาชีพ
+                    </span>
+                </div>
+
+                <!-- S-M-A-R-T Interactive Tabs -->
+                <div class="grid grid-cols-5 gap-2 sm:gap-4" id="smart-smile-tabs"></div>
+
+                <!-- S-M-A-R-T Detail Box -->
+                <div id="smart-smile-detail" class="bg-obsidian/85 border border-goldPrimary/30 rounded-2xl p-5 sm:p-7"></div>
+
+                <!-- Pre-Call Vocal Warm-up & Smile Checklist -->
+                <div class="bg-gradient-to-r from-royalPurple/40 via-royalDark to-royalPurple/40 border border-goldPrimary/25 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-goldBright"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>PRE-DIAL RITUAL</span>
+                        <h4 class="font-heading font-bold text-white text-base">เช็กลิสต์เตรียมพร้อมก่อนกดโทรออก (3 วินาทีเปลี่ยนน้ำเสียง)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">การยิ้มมุมปากเล็กน้อยก่อนพูดจะช่วยยกกล้ามเนื้อแก้ม ทำให้เสียงกังวาน อบอุ่น และลดความแข็งกระด้างได้ทันที</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-goldPrimary/30 text-xs text-slate-200 hover:border-goldBright">
+                            <input type="checkbox" onchange="checkVocalWarmup()" class="vocal-check accent-amber-400 w-4 h-4 rounded">
+                            <span>1. ยืดหลังตรง หายใจลึก</span>
+                        </label>
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-goldPrimary/30 text-xs text-slate-200 hover:border-goldBright">
+                            <input type="checkbox" onchange="checkVocalWarmup()" class="vocal-check accent-amber-400 w-4 h-4 rounded">
+                            <span>2. ยิ้มมุมปากก่อนพูด</span>
+                        </label>
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-goldPrimary/30 text-xs text-slate-200 hover:border-goldBright">
+                            <input type="checkbox" onchange="checkVocalWarmup()" class="vocal-check accent-amber-400 w-4 h-4 rounded">
+                            <span>3. เคลียร์อารมณ์สายก่อนหน้า</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART B: 4C COMMUNICATION STANDARD -->
+            <div class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">มาตรฐานการสื่อสาร <span class="gold-text-gradient">4C Framework</span></h3>
+                        <p class="text-xs sm:text-sm text-slate-400">โครงสร้างคำพูด 4 ข้อที่ทำให้นักเจรจาปิดยอดได้ไวและไม่เกิดข้อร้องเรียน</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="four-c-grid"></div>
+            </div>
+        </section>
+
+        <!-- MODULE 1: 5-STEP NEGOTIATION FRAMEWORK -->
+        <section id="module-steps" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 01 • NEGOTIATION FRAMEWORK</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">5 ขั้นตอนการเจรจาทวงถามหนี้ระดับมืออาชีพ</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">คลิกเลือกแต่ละขั้นตอนเพื่อศึกษาโครงสร้างบทสนทนา สิ่งที่ควรทำ (Do's) และข้อห้าม (Don'ts)</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="steps-nav"></div>
+            <div id="step-detail-container" class="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-gold-glow"></div>
+        </section>
+
+        <!-- MODULE 2: OBJECTION HANDLING PLAYBOOK -->
+        <section id="module-scripts" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 02 • OBJECTION HANDLING PLAYBOOK</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">คลังสคริปต์และวิธีรับมือข้อโต้แย้ง</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">ค้นหาสถานการณ์ที่พบเจอและคัดลอกสคริปต์ระดับมืออาชีพไปปรับใช้ได้ทันที</p>
+            </div>
+
+            <div class="luxury-card rounded-2xl p-4 sm:p-6 space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-goldPrimary"></i>
+                    <input type="text" id="script-search-input" placeholder="ค้นหาคำสำคัญ เช่น ไม่มีเงิน, ตกงาน, ดอกเบี้ย, ฝากข้อความ, หงุดหงิด..." 
+                        class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl pl-11 pr-4 py-3 text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none transition-colors">
+                </div>
+                <div class="flex flex-wrap gap-2" id="script-filter-buttons"></div>
+            </div>
+
+            <div id="scripts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3 (NEW): ROLEPLAY VOICE & SPEAKING PRACTICE MODE   -->
+        <!-- ========================================================= -->
+        <section id="module-voice" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 03 • INTERACTIVE VOICE SIMULATOR</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">โหมด Roleplay ฝึกพูดโต้ตอบจริง (Voice Practice)</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="speech-support-badge" class="px-3 py-1 rounded-full bg-royalPurple border border-goldPrimary/35 text-goldBright text-xs font-medium">
+                        <i class="fa-solid fa-microphone mr-1"></i>พร้อมใช้งานระบบเสียงภาษาไทย
+                    </span>
+                </div>
+            </div>
+
+            <div class="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-purple-glow space-y-6">
+                <!-- Scenario Selector Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-goldPrimary/20 pb-4">
+                    <div class="flex flex-wrap gap-2" id="voice-scenario-tabs"></div>
+                    <button onclick="nextVoiceScenario()" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-royalPurple border border-goldPrimary/30 text-goldBright text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-forward-step"></i>
+                        <span>เปลี่ยนโจทย์ถัดไป</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                    <!-- Left: Customer Persona & Audio Prompt -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-obsidian/90 border border-goldPrimary/30 rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-royalVivid to-royalAccent flex items-center justify-center text-white text-2xl shrink-0 border border-goldPrimary/40">
+                                    <i id="voice-persona-icon" class="fa-solid fa-user-clock"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-goldBright">ข้อมูลลูกค้าจำลอง</span>
+                                    <h3 id="voice-persona-name" class="font-heading text-lg font-bold text-white">คุณสมชาย (ค้างชำระ 45 วัน)</h3>
+                                    <p id="voice-persona-detail" class="text-xs text-slate-400">ยอดค้าง 8,500 บาท • อารมณ์: เครียดและกังวล</p>
+                                </div>
+                            </div>
+
+                            <!-- Customer Dialogue Bubble -->
+                            <div class="bg-royalPurple/50 border-l-4 border-royalVivid rounded-r-2xl p-4 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-purple-300"><i class="fa-solid fa-comment-dots mr-1"></i>เสียงจากปลายสาย (ลูกค้าพูดว่า):</span>
+                                    <button onclick="playCustomerVoicePrompt()" class="px-3 py-1 rounded-lg gold-gradient-bg text-obsidian font-heading font-bold text-xs flex items-center gap-1.5 shadow-gold-glow hover:scale-105 transition-transform">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                        <span>ฟังเสียงลูกค้า</span>
+                                    </button>
+                                </div>
+                                <p id="voice-customer-quote" class="text-white text-sm sm:text-base font-medium leading-relaxed">
+                                    "ช่วงนี้ผมตกงานมา 2 เดือนแล้วครับ เงินเก็บก็แทบไม่เหลือ คงยังจ่าย 8,500 บาทตอนนี้ไม่ได้หรอกครับ"
+                                </p>
+                            </div>
+
+                            <!-- Mission Objectives -->
+                            <div class="bg-obsidian/70 rounded-xl p-4 border border-goldPrimary/15 space-y-2">
+                                <p class="text-xs font-bold text-goldBright uppercase tracking-wider">ภารกิจการพูดของคุณ:</p>
+                                <ul id="voice-mission-checklist" class="space-y-1.5 text-xs text-slate-300"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Microphone Recorder, Transcript & Evaluation -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-obsidian/90 border border-goldPrimary/30 rounded-2xl p-5 sm:p-6 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-heading font-bold text-white text-base sm:text-lg">บันทึกเสียงพูดโต้ตอบของคุณ</h4>
+                                    <p class="text-xs text-slate-400">กดปุ่มเริ่มพูดเพื่อแปลงเสียงเป็นข้อความอัตโนมัติ (หรือพิมพ์ข้อความหากอุปกรณ์ไม่มีไมค์)</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="voice-timer-badge" class="px-3 py-1 rounded-lg bg-royalDark border border-goldPrimary/25 text-goldBright font-mono text-xs font-bold">00:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Mic Controls -->
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button id="voice-record-btn" onclick="toggleVoiceRecording()" class="gold-gradient-bg text-obsidian font-heading font-bold px-5 py-3 rounded-xl shadow-gold-glow hover:shadow-gold-glow-strong transition-all flex items-center gap-2 text-sm">
+                                    <i id="voice-record-icon" class="fa-solid fa-microphone"></i>
+                                    <span id="voice-record-btn-text">กดเพื่อเริ่มพูด (Start Mic)</span>
+                                </button>
+                                <button onclick="evaluateSpokenResponse()" class="px-5 py-3 rounded-xl bg-royalPurple hover:bg-royalAccent border border-goldPrimary/40 text-goldBright font-heading font-semibold text-sm transition-all flex items-center gap-2">
+                    <!-- Victory Banner (Shown when all 6 pairs matched) -->
+                    <div id="game-victory-banner" class="hidden rounded-2xl p-6 bg-gradient-to-r from-royalPurple via-royalDark to-royalPurple border-2 border-goldBright text-center space-y-3 shadow-gold-glow-strong">
+                        <div class="w-14 h-14 rounded-full gold-gradient-bg text-obsidian flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold gold-text-gradient">สุดยอด! คุณจับคู่สถานการณ์สนทนาได้ครบทั้งหมด!</h3>
+                        <p id="game-victory-summary" class="text-sm text-slate-200"></p>
+                        <button onclick="initCardMatchingGame()" class="gold-gradient-bg text-obsidian font-heading font-bold px-6 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>เล่นอีกครั้งเพื่อทำสถิติใหม่</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        <!-- ========================================================= -->
+        <!-- REAL CALL CASE AUDIO LIBRARY (FOR GITHUB PAGES HOSTING)   -->
+        <!-- ========================================================= -->
+        <section id="module-audiocases" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">REAL CALL RECORDINGS • AUDIO CASE STUDY</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">คลังคลิปเสียงเจรจาจริงของทีม (Real Call Audio Library)</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="toggleAudioAddForm()" class="gold-gradient-bg text-obsidian font-heading font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-gold-glow flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>เพิ่มเคสคลิปเสียงใหม่</span>
+                    </button>
+                    <button onclick="exportAudioCasesForGithub()" class="px-4 py-2.5 rounded-xl bg-royalPurple/70 hover:bg-royalPurple border border-goldPrimary/40 text-goldBright font-medium text-xs sm:text-sm flex items-center gap-2" title="คัดลอกข้อมูลเคสเสียงทั้งหมดไปวางทับในโค้ด GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Export โค้ดคลิปเสียงลง GitHub</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GitHub Hosting Guide Banner for Audio Files -->
+            <div class="luxury-card rounded-2xl p-5 bg-gradient-to-r from-royalPurple/45 via-obsidian to-royalPurple/35 border-goldPrimary/35">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-obsidian border border-goldPrimary/40 text-goldBright flex items-center justify-center text-lg shrink-0 mt-0.5">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-heading font-bold text-white text-sm sm:text-base">วิธีฝากไฟล์เสียงดัดแปลงบน GitHub หรือ Google Drive</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <span class="text-goldBright font-semibold">วิธีที่ 1 (แนะนำสำหรับ GitHub):</span> สร้างโฟลเดอร์ชื่อ <code class="px-1.5 py-0.5 rounded bg-obsidian text-goldBright">audio</code> ใน Repository เดียวกับ <code class="px-1.5 py-0.5 rounded bg-obsidian text-purple-300">index.html</code> แล้วอัปโหลดไฟล์เสียง (เช่น <code class="text-goldBright">audio/case01.mp3</code>) จากนั้นนำชื่อ Path มาใส่ในช่องลิงก์ไฟล์เสียง<br>
+                                <span class="text-goldBright font-semibold">วิธีที่ 2 (Google Drive):</span> อัปโหลดไฟล์เสียงลง Google Drive ตั้งค่าแชร์เป็น <em>"ทุกคนที่มีลิงก์สามารถดูได้"</em> แล้วนำลิงก์มาวาง ระบบจะแปลงเป็นเครื่องเล่นเสียงให้อัตโนมัติ (อย่าลืมดัดแปลงเสียง/ตัดข้อมูลส่วนบุคคลตาม PDPA ก่อนอัปโหลด)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add New Audio Case Form (Collapsible) -->
+            <div id="audio-add-form-container" class="hidden luxury-card rounded-3xl p-6 sm:p-8 border-goldBright/50 shadow-purple-glow">
+                <form onsubmit="handleAddAudioCase(event)" class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-goldPrimary/20 pb-3">
+                        <h3 class="font-heading text-lg font-bold text-goldBright"><i class="fa-solid fa-file-audio mr-2"></i>เพิ่มเคสคลิปเสียงเจรจาจริง</h3>
+                        <button type="button" onclick="toggleAudioAddForm()" class="text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อเคส / หัวข้อการเรียนรู้ *</label>
+                            <input type="text" id="audio-input-title" required placeholder="เช่น เคสที่ 04: ลูกค้าขอผัดผ่อน แต่ปิดยอดได้ด้วยเทคนิค Smart Smile"
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">หมวดหมู่เคส *</label>
+                            <select id="audio-input-category" class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                                <option value="เคสปิดยอดสำเร็จ (Winning Call)">เคสปิดยอดสำเร็จ (Winning Call)</option>
+                                <option value="เคสรับมือลูกค้าอารมณ์ร้อน">เคสรับมือลูกค้าอารมณ์ร้อน</option>
+                                <option value="เคสเจรจาแบ่งชำระ / ปรับโครงสร้าง">เคสเจรจาแบ่งชำระ / ปรับโครงสร้าง</option>
+                                <option value="เคสตัวอย่างจุดที่ควรปรับปรุง">เคสตัวอย่างจุดที่ควรปรับปรุง</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">ความยาวคลิป (โดยประมาณ)</label>
+                            <input type="text" id="audio-input-duration" placeholder="เช่น 02:45 นาที"
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Path ไฟล์เสียงบน GitHub หรือ ลิงก์ Google Drive / URL (.mp3) *</label>
+                            <input type="text" id="audio-input-url" required placeholder="เช่น audio/case-01.mp3 หรือ https://drive.google.com/file/d/..."
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">แท็กเทคนิคที่ใช้ (Smart Smile / 4C)</label>
+                            <input type="text" id="audio-input-tags" placeholder="เช่น Tone Control, Clear, Caring, ปิดนัด PTP"
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-emerald-300 mb-1">จุดเด่นที่ทำได้ดีในสายนี้ (Coach Highlights) *</label>
+                            <textarea id="audio-input-good" rows="2" required placeholder="อธิบายสิ่งที่พนักงานทำได้ดี เช่น น้ำเสียงยิ้มแย้ม คุมอารมณ์นิ่ง และสรุปยอดชัดเจน..."
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-amber-300 mb-1">จุดสังเกต / ข้อควรระวังเพิ่มเติม (Coach Tips)</label>
+                            <textarea id="audio-input-tip" rows="2" placeholder="ข้อแนะนำเพิ่มเติมสำหรับทีมงานเมื่อเจอสถานการณ์ลักษณะนี้..."
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="toggleAudioAddForm()" class="px-4 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-xs sm:text-sm">ยกเลิก</button>
+                        <button type="submit" class="gold-gradient-bg text-obsidian font-heading font-bold px-6 py-2 rounded-xl text-xs sm:text-sm shadow-gold-glow">บันทึกเคสคลิปเสียง</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filter Pills for Audio Cases -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="audio-filter-buttons"></div>
+                <span class="text-xs text-slate-400"><i class="fa-solid fa-shield-halved text-goldPrimary mr-1"></i>คลิปเสียงทั้งหมดผ่านการดัดแปลงเสียงและปกปิดข้อมูลส่วนบุคคลแล้ว</span>
+            </div>
+
+            <!-- Audio Case Cards Grid -->
+            <div id="audio-cases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 5 (NEW): MEDIA & KNOWLEDGE HUB (VIDEO & ARTICLES)  -->
+        <!-- ========================================================= -->
+        <section id="module-media" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 05 • MEDIA & KNOWLEDGE HUB</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">คลังวิดีโอ & บทความเทรนนิ่ง (แนบลิงก์เพิ่มเติมได้)</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="toggleMediaAddForm()" class="gold-gradient-bg text-obsidian font-heading font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-gold-glow flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>แนบลิงก์ Video / บทความ</span>
+                    </button>
+                    <button onclick="exportMediaJsonForGithub()" class="px-4 py-2.5 rounded-xl bg-royalPurple/70 hover:bg-royalPurple border border-goldPrimary/40 text-goldBright font-medium text-xs sm:text-sm flex items-center gap-2" title="คัดลอกข้อมูลรายการเพื่อนำไปวางถาวรในไฟล์ GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Export Config ลง GitHub</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add New Video/Article Form (Collapsible) -->
+            <div id="media-add-form-container" class="hidden luxury-card rounded-3xl p-6 sm:p-8 border-goldBright/50 shadow-purple-glow">
+                <form onsubmit="handleAddMediaItem(event)" class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-goldPrimary/20 pb-3">
+                        <h3 class="font-heading text-lg font-bold text-goldBright"><i class="fa-solid fa-link mr-2"></i>เพิ่มสื่อการเรียนรู้ใหม่ (Video YouTube หรือ บทความ)</h3>
+                        <button type="button" onclick="toggleMediaAddForm()" class="text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อหัวข้อวิดีโอ / บทความ *</label>
+                            <input type="text" id="media-input-title" required placeholder="เช่น เทคนิคการเปิดสายให้น่าเชื่อถือภายใน 10 วินาที"
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">ประเภทสื่อ *</label>
+                            <select id="media-input-type" class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                                <option value="video">วิดีโอ (YouTube / Video Link)</option>
+                                <option value="article">บทความ / คู่มือ (Article / PDF Link)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">หมวดหมู่ *</label>
+                            <select id="media-input-category" class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                                <option value="เทคนิคเจรจา">เทคนิคเจรจา</option>
+                                <option value="กฎหมาย">กฎหมาย & PDPA</option>
+                                <option value="Mindset">Mindset & จิตวิทยา</option>
+                                <option value="กรณีศึกษา">กรณีศึกษา (Case Study)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">ลิงก์ URL (YouTube หรือ เว็บไซต์บทความ) *</label>
+                            <input type="url" id="media-input-url" required placeholder="https://www.youtube.com/watch?v=... หรือ https://..."
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">สรุปเนื้อหาสั้นๆ</label>
+                            <input type="text" id="media-input-summary" placeholder="สรุปประเด็นสำคัญที่พนักงานจะได้เรียนรู้จากลิงก์นี้..."
+                                class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="toggleMediaAddForm()" class="px-4 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-xs sm:text-sm">ยกเลิก</button>
+                        <button type="submit" class="gold-gradient-bg text-obsidian font-heading font-bold px-6 py-2 rounded-xl text-xs sm:text-sm shadow-gold-glow">บันทึกลิงก์เข้าคลังความรู้</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="media-filter-buttons"></div>
+                <span class="text-xs text-slate-400"><i class="fa-solid fa-database text-goldPrimary mr-1"></i>บันทึกอัตโนมัติในเบราว์เซอร์ & รองรับ Export ลง GitHub</span>
+            </div>
+
+            <!-- Media Cards Grid -->
+            <div id="media-hub-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- MODULE 6: COMPLIANCE & PDPA CHECKLIST -->
+        <section id="module-compliance" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 06 • LEGAL & COMPLIANCE</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">กฎหมายและข้อควรระวัง (พ.ร.บ. ทวงถามหนี้ & PDPA)</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-medium">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>ฝ่าฝืนมีโทษทั้งทางแพ่งและอาญา</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="luxury-card rounded-2xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-royalPurple border border-goldPrimary/40 flex items-center justify-center text-goldBright text-xl">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">1. ช่วงเวลาที่ติดต่อได้ตามกฎหมาย</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span><strong class="text-white">วันจันทร์ - วันศุกร์:</strong> ติดต่อได้ตั้งแต่เวลา <span class="text-goldBright font-semibold">08.00 – 20.00 น.</span></span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span><strong class="text-white">วันเสาร์ - อาทิตย์ / วันหยุดราชการ:</strong> ติดต่อได้ตั้งแต่เวลา <span class="text-goldBright font-semibold">08.00 – 18.00 น.</span></span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามโทรนอกเวลาดังกล่าว เว้นแต่ได้รับความยินยอมเป็นลายลักษณ์อักษรจากลูกหนี้</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-royalPurple border border-goldPrimary/40 flex items-center justify-center text-goldBright text-xl">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">2. ความถี่และสถานที่ในการติดต่อ</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span>ติดต่อได้ <span class="text-goldBright font-semibold">ไม่เกิน 1 ครั้งต่อวัน</span> (ในกรณีที่ติดต่อได้และได้พูดคุยเจรจาแล้ว)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span>ติดต่อเฉพาะสถานที่ที่ลูกหนี้ระบุไว้ให้ติดต่อเท่านั้น</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามกระหน่ำโทรซ้ำๆ เพื่อก่อความรำคาญหรือกดดันลูกหนี้</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-royalPurple border border-goldPrimary/40 flex items-center justify-center text-goldBright text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">3. ห้ามเปิดเผยข้อมูลแก่บุคคลภายนอก</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span>แจ้งชื่อ-นามสกุลผู้ทวงถาม และชื่อบริษัทเจ้าหนี้ <span class="text-goldBright font-semibold">เฉพาะกับตัวลูกหนี้เท่านั้น</span></span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>หากบุคคลอื่นรับสาย <strong class="text-rose-300">ห้ามแจ้งเรื่องหนี้เด็ดขาด</strong> ให้ฝากชื่อและเบอร์ติดต่อกลับเท่านั้น</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-xmark fa-solid text-rose-400 mt-1"></i>
+                            <span>ห้ามส่งเอกสารเปิดผนึกหรือสื่อออนไลน์ที่ทำให้ผู้อื่นรู้ว่าเป็นหนี้</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-royalPurple border border-goldPrimary/40 flex items-center justify-center text-goldBright text-xl">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">4. ถ้อยคำสุภาพและไม่ข่มขู่</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามใช้คำหยาบคาย ดูหมิ่น ประจาน หรือเสียดสีให้ลูกหนี้อับอาย</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามข่มขู่ว่าจะยึดทรัพย์ อายัดเงินเดือน หรือดำเนินคดีอาญา</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span>ใช้น้ำเสียงสุภาพ เป็นกลาง และให้เกียรติคู่สนทนาเสมอ</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-royalPurple border border-goldPrimary/40 flex items-center justify-center text-goldBright text-xl">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">5. ห้ามแอบอ้างเจ้าหน้าที่รัฐ</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามแอบอ้างว่าเป็นศาล ตำรวจ ทนายความ หรือเจ้าหน้าที่กรมบังคับคดี</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                            <span>ห้ามใช้เอกสารหรือตราสัญลักษณ์ที่คล้ายคลึงกับหน่วยงานราชการ</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-goldBright mt-1"></i>
+                            <span>แสดงตัวตนตามตำแหน่งหน้าที่จริงอย่างโปร่งใส</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-6 bg-gradient-to-br from-royalDark to-royalPurple/50 border-goldPrimary/50 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-goldBright">COMPLIANCE PLEDGE</span>
+                        <h3 class="font-heading text-lg font-bold text-white mt-1">ยืนยันความเข้าใจมาตรฐานจริยธรรม</h3>
+                        <p class="text-slate-300 text-sm mt-2">คลิกยืนยันเพื่อรับทราบข้อปฏิบัติตาม พ.ร.บ. การทวงถามหนี้ และ PDPA ของ KRIANG COLLECTOR ACADEMY</p>
+                    </div>
+                    <button id="compliance-ack-btn" onclick="acknowledgeCompliance()" class="w-full py-3 px-4 rounded-xl gold-gradient-bg text-obsidian font-heading font-bold text-sm shadow-gold-glow hover:shadow-gold-glow-strong transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>ข้าพเจ้ารับทราบและจะปฏิบัติตามอย่างเคร่งครัด</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 7: INTERACTIVE ROLEPLAY QUIZ & DIGITAL CERTIFICATE -->
+        <section id="module-quiz" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 07 • CERTIFICATION EXAM</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">แบบทดสอบวัดผล (Roleplay Quiz) & เกียรติบัตร</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">ทดสอบการตัดสินใจจากสถานการณ์จริง 5 ข้อ เพื่อรับเกียรติบัตรจาก KRIANG COLLECTOR ACADEMY</p>
+            </div>
+
+            <div class="luxury-card rounded-3xl p-6 sm:p-10 shadow-purple-glow">
+                <div id="quiz-container" class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-goldPrimary/20 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span id="quiz-question-badge" class="px-3.5 py-1 rounded-full bg-royalPurple border border-goldPrimary/40 text-goldBright text-xs font-bold">คำถามที่ 1 / 5</span>
+                            <span id="quiz-category-tag" class="text-xs text-slate-400">หมวด: การยืนยันตัวตน</span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-300">
+                            คะแนนสะสม: <span id="quiz-current-score" class="text-goldBright font-bold">0</span> / 5
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/80 border-l-4 border-goldPrimary rounded-r-2xl p-5 sm:p-6">
+                        <div class="flex items-center gap-2 text-goldBright text-xs font-bold uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>สถานการณ์จำลอง (Scenario)</span>
+                        </div>
+                        <p id="quiz-scenario-text" class="text-white text-base sm:text-lg font-medium leading-relaxed"></p>
+                    </div>
+
+                    <div id="quiz-options-container" class="space-y-3"></div>
+
+                    <div id="quiz-feedback-box" class="hidden rounded-2xl p-5 border">
+                        <div class="flex items-start gap-3">
+                            <div id="quiz-feedback-icon" class="mt-0.5 text-xl"></div>
+                            <div class="space-y-1">
+                                <h4 id="quiz-feedback-title" class="font-heading font-bold text-base"></h4>
+                                <p id="quiz-feedback-explanation" class="text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden gold-gradient-bg text-obsidian font-heading font-bold px-6 py-3 rounded-xl shadow-gold-glow hover:shadow-gold-glow-strong transition-all items-center gap-2">
+                            <span id="quiz-next-btn-text">ข้อถัดไป</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result & Digital Certificate View -->
+                <div id="quiz-result-container" class="hidden space-y-8">
+                    <div class="text-center max-w-2xl mx-auto space-y-4">
+                        <div class="w-20 h-20 rounded-full gold-gradient-bg text-obsidian flex items-center justify-center text-3xl mx-auto shadow-gold-glow-strong">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white">สรุปผลการทดสอบ Roleplay</h3>
+                        <p class="text-slate-300 text-base">
+                            คุณทำคะแนนได้ <span id="final-score-display" class="text-2xl font-bold text-goldBright">0</span> เต็ม <span class="font-bold text-white">5</span> คะแนน
+                            <span id="final-grade-badge" class="block mt-2 text-sm font-semibold text-goldBright"></span>
+                        </p>
+                    </div>
+
+                    <!-- Employee Name Input for Digital Certificate -->
+                    <div class="max-w-md mx-auto bg-obsidian/80 border border-goldPrimary/30 rounded-2xl p-5 space-y-3">
+                        <label for="trainee-name-input" class="block text-sm font-medium text-goldBright">
+                            <i class="fa-solid fa-pen-nib mr-1.5"></i>ระบุชื่อ-นามสกุล เพื่อออกเกียรติบัตรดิจิทัล
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="trainee-name-input" placeholder="เช่น คุณกิตติศักดิ์ วงศ์สุวรรณ" 
+                                class="flex-1 bg-royalDark border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                            <button onclick="updateCertificateName()" class="gold-gradient-bg text-obsidian font-heading font-bold px-4 py-2.5 rounded-xl text-sm shrink-0">
+                                แสดงชื่อ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Digital Certificate Display -->
+                    <div class="max-w-3xl mx-auto certificate-pattern border-2 border-goldPrimary rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden shadow-gold-glow-strong">
+                        <div class="absolute inset-3 border border-goldPrimary/30 rounded-2xl pointer-events-none"></div>
+                        <div class="relative z-10 space-y-5">
+                            <div class="flex justify-center items-center gap-2 text-goldBright">
+                                <i class="fa-solid fa-crown text-2xl"></i>
+                                <span class="font-heading font-bold tracking-widest text-sm uppercase">KRIANG COLLECTOR ACADEMY</span>
+                            </div>
+                            <h4 class="font-heading text-2xl sm:text-3xl font-bold gold-text-gradient tracking-wide">
+                                CERTIFICATE OF COMPLETION
+                            </h4>
+                            <p class="text-slate-400 text-xs sm:text-sm uppercase tracking-widest">ขอมอบเกียรติบัตรฉบับนี้เพื่อแสดงว่า</p>
+                            <div class="py-2 border-b border-goldPrimary/40 max-w-md mx-auto">
+                                <p id="certificate-holder-name" class="font-heading text-xl sm:text-3xl font-bold text-white">
+                                    นักเจรจามืออาชีพ (Professional Collector)
+                                </p>
+                            </div>
+                            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                                ได้ผ่านการฝึกอบรมและทดสอบทักษะการเจรจาทวงถามหนี้อย่างมีประสิทธิภาพ ภายใต้กรอบจริยธรรม พ.ร.บ. การทวงถามหนี้ และมาตรฐานการให้บริการระดับมืออาชีพ
+                            </p>
+                            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-lg mx-auto text-xs text-slate-400">
+                                <div>
+                                    <p class="text-goldBright font-semibold" id="certificate-date">วันที่ออกใบรับรอง: -</p>
+                                    <p>คะแนนประเมิน: <span id="certificate-score-text" class="text-white font-bold">5/5</span></p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-heading italic text-goldBright text-base">Kriang Collector Academy</div>
+                                    <div class="w-40 h-px bg-goldPrimary/40 mx-auto my-1"></div>
+                                    <p>ผู้อำนวยการฝ่ายพัฒนาบุคลากร</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-royalPurple hover:bg-royalAccent border border-goldPrimary/40 text-goldBright font-medium text-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>ทำแบบทดสอบใหม่อีกครั้ง</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 8: KPI & INTERACTIVE TARGET CALCULATOR -->
+        <section id="module-kpi" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                <div>
+                    <span class="text-goldBright font-semibold text-xs sm:text-sm tracking-widest uppercase">MODULE 08 • PERFORMANCE & KPI</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">เป้าหมาย KPI & เครื่องมือคำนวณเป้าหมายรายวัน</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">เข้าใจตัวชี้วัดความสำเร็จและวางแผนจำนวนการโทรรายวันเพื่อให้บรรลุเป้าหมาย</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="luxury-card rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-goldBright uppercase tracking-wider">KPI 01</span>
+                        <i class="fa-solid fa-phone-flip text-goldPrimary"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">Contact Rate</h3>
+                    <p class="text-xs text-slate-400">อัตราการติดต่อลูกค้าได้สำเร็จ</p>
+                    <div class="bg-obsidian/80 rounded-xl p-3 text-xs text-slate-300 border border-goldPrimary/15">
+                        <span class="text-goldBright font-semibold">สูตร:</span> (จำนวนสายที่คุยกับเจ้าตัว ÷ จำนวนพอร์ตที่โทรทั้งหมด) × 100
+                    </div>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-goldBright uppercase tracking-wider">KPI 02</span>
+                        <i class="fa-solid fa-handshake text-goldPrimary"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">PTP Rate</h3>
+                    <p class="text-xs text-slate-400">อัตราการรับปากชำระเงิน (Promise to Pay)</p>
+                    <div class="bg-obsidian/80 rounded-xl p-3 text-xs text-slate-300 border border-goldPrimary/15">
+                        <span class="text-goldBright font-semibold">สูตร:</span> (จำนวนเคสที่นัดชำระ ÷ จำนวนเคสที่ติดต่อได้) × 100
+                    </div>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-goldBright uppercase tracking-wider">KPI 03</span>
+                        <i class="fa-solid fa-sack-dollar text-goldPrimary"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">Kept / Closing Rate</h3>
+                    <p class="text-xs text-slate-400">อัตราการชำระจริงตามนัด / ปิดยอดสำเร็จ</p>
+                    <div class="bg-obsidian/80 rounded-xl p-3 text-xs text-slate-300 border border-goldPrimary/15">
+                        <span class="text-goldBright font-semibold">สูตร:</span> (ยอดเก็บเงินได้จริง ÷ ยอดเป้าหมายที่ได้รับ) × 100
+                    </div>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-goldBright uppercase tracking-wider">KPI 04</span>
+                        <i class="fa-solid fa-star text-goldPrimary"></i>
+                    </div>
+                    <h3 class="font-heading text-lg font-bold text-white">Call Quality Score</h3>
+                    <p class="text-xs text-slate-400">คะแนนคุณภาพการสนทนาและความถูกต้อง</p>
+                    <div class="bg-obsidian/80 rounded-xl p-3 text-xs text-slate-300 border border-goldPrimary/15">
+                        <span class="text-goldBright font-semibold">เกณฑ์:</span> ยืนยันตัวตนครบ 100% + น้ำเสียงสุภาพ + ไม่ผิดกฎหมาย
+                    </div>
+                </div>
+            </div>
+
+            <div class="luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-gold-glow">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl gold-gradient-bg text-obsidian flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-white">เครื่องมือคำนวณแผนงานรายวัน</h3>
+                                <p class="text-xs text-slate-400">กรอกเป้าหมายประจำเดือนเพื่อประเมินจำนวนสายและเคสที่ต้องปิดต่อวัน</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">เป้าหมายยอดเก็บเงินรายเดือน (บาท)</label>
+                                <input type="number" id="calc-monthly-target" value="500000" min="10000" step="10000" oninput="calculateKpiTargets()"
+                                    class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">ยอดชำระเฉลี่ยต่อเคส (บาท)</label>
+                                <input type="number" id="calc-avg-ticket" value="5000" min="500" step="500" oninput="calculateKpiTargets()"
+                                    class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">จำนวนวันทำงานต่อเดือน (วัน)</label>
+                                <input type="number" id="calc-working-days" value="22" min="1" max="31" oninput="calculateKpiTargets()"
+                                    class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">อัตราปิดยอดคาดการณ์ (Closing %)</label>
+                                <input type="number" id="calc-closing-rate" value="25" min="5" max="100" oninput="calculateKpiTargets()"
+                                    class="w-full bg-obsidian border border-goldPrimary/30 focus:border-goldBright rounded-xl px-4 py-2.5 text-white font-semibold focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-obsidian/90 border border-goldPrimary/35 rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-goldPrimary/20 pb-3">
+                            <span class="text-sm font-semibold text-goldBright">สรุปแผนปฏิบัติการรายวัน (Daily Action Plan)</span>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-royalPurple text-goldBright">คำนวณอัตโนมัติ</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-royalDark/90 rounded-xl p-4 border border-goldPrimary/20">
+                                <p class="text-xs text-slate-400">ยอดเก็บเงินที่ต้องได้ / วัน</p>
+                                <p id="res-daily-amount" class="font-heading text-xl sm:text-2xl font-bold text-goldBright mt-1">฿22,727</p>
+                            </div>
+                            <div class="bg-royalDark/90 rounded-xl p-4 border border-goldPrimary/20">
+                                <p class="text-xs text-slate-400">เคสที่ต้องปิดสำเร็จ / วัน</p>
+                                <p id="res-daily-closed" class="font-heading text-xl sm:text-2xl font-bold text-white mt-1">5 เคส</p>
+                            </div>
+                            <div class="bg-royalDark/90 rounded-xl p-4 border border-goldPrimary/20">
+                                <p class="text-xs text-slate-400">เคสที่ต้องเจรจาสำเร็จ (Contact) / วัน</p>
+                                <p id="res-daily-contacts" class="font-heading text-xl sm:text-2xl font-bold text-white mt-1">20 สาย</p>
+                            </div>
+                            <div class="bg-royalDark/90 rounded-xl p-4 border border-goldPrimary/20">
+                                <p class="text-xs text-slate-400">จำนวนโทรออกขั้นต่ำแนะนำ / วัน</p>
+                                <p id="res-daily-calls" class="font-heading text-xl sm:text-2xl font-bold text-goldBright mt-1">50 สาย</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-goldPrimary mr-1"></i>
+                            คำนวณโดยอ้างอิงอัตรา Contact Rate เฉลี่ย 40% เพื่อให้คุณเห็นภาพจำนวนสายโทรออกที่เหมาะสมในการบรรลุเป้าหมายรายเดือน
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-goldPrimary/20 bg-obsidian/95 mt-20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-crown text-goldBright"></i>
+                <span class="font-heading font-bold text-sm tracking-wider text-white">KRIANG COLLECTOR ACADEMY</span>
+            </div>
+            <p class="text-xs text-slate-400 text-center sm:text-right">
+                ระบบฝึกอบรมมาตรฐานนักเจรจามืออาชีพ • Ready for GitHub Pages Deployment
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // =========================================================================
+        // 0. CONFIGURATION (แก้ไขรหัสผ่านเข้าใช้งานได้ที่นี่ก่อนอัปโหลดขึ้น GitHub)
+        // =========================================================================
+        const ACADEMY_ACCESS_CODES = ["KRIANG2026", "VIP888", "ADMIN2026"];
+        const STORAGE_KEY_AUTH = "kriang_academy_auth_v1";
+        const STORAGE_KEY_MEDIA = "kriang_academy_media_v1";
+        const STORAGE_KEY_AUDIO = "kriang_academy_audio_v1";
+
+        // =========================================================================
+        // 1.5 DATA & LOGIC: SMART SMILE & 4C FRAMEWORK
+        // =========================================================================
+        const smartSmileData = [
+            {
+                letter: "S",
+                title: "Sincere (จริงใจและเป็นมิตร)",
+                subtitle: "น้ำเสียงเปิดเผย จริงใจ ไม่เสแสร้งหรือแข็งกระด้าง",
+                description: "ลูกค้าสามารถสัมผัสได้ทันทีว่าเราโทรมาเพื่อ 'ไล่บี้' หรือโทรมาเพื่อ 'ช่วยเหลือดูแลบัญชี' การพูดด้วยความจริงใจจะช่วยลดกำแพงความระแวงตั้งแต่ 5 วินาทีแรก",
+                vocalTip: "ผ่อนคลายกล้ามเนื้อไหล่และลำคอ พูดด้วยจังหวะธรรมชาติเหมือนกำลังให้คำปรึกษาคนรู้จักอย่างสุภาพ",
+                exampleBefore: "ฮัลโหล คุณสมชายใช่ไหมครับ ค้างค่างวดอยู่ 2 งวด จะจ่ายวันไหนครับ?",
+                exampleAfter: "สวัสดีครับคุณสมชาย ผมเกรียงจากฝ่ายดูแลบัญชีลูกค้าครับ วันนี้โทรมาช่วยดูแลเรื่องยอดค้าง 2 งวด เพื่อไม่ให้เกิดค่าปรับเพิ่มครับ"
+            },
+            {
+                letter: "M",
+                title: "Mindful (ใส่ใจรับฟังอย่างมีสติ)",
+                subtitle: "ฟังให้จบ จับประเด็นสำคัญ และไม่พูดแทรกคู่สนทนา",
+                description: "การฟังอย่างตั้งใจ (Active Listening) ทำให้เราเข้าใจสาเหตุที่แท้จริงของลูกค้า และช่วยให้ลูกค้าได้ระบายความกังวลใจก่อนเข้าสู่ช่วงเจรจาทางออก",
+                vocalTip: "เว้นจังหวะ 1-2 วินาทีหลังลูกค้าพูดจบก่อนตอบกลับ และใช้คำรับฟังสั้นๆ เช่น 'ครับ เข้าใจครับ' เพื่อแสดงว่าเราตั้งใจฟังอยู่",
+                exampleBefore: "ไม่ต้องอธิบายยาวครับ สรุปคือไม่มีเงินใช่ไหมครับ?",
+                exampleAfter: "รับทราบครับคุณลูกค้า ช่วงนี้รายจ่ายครอบครัวค่อนข้างสูงเลยใช่ไหมครับ เดี๋ยวเรามาดูทางออกที่เบาที่สุดร่วมกันนะครับ"
+            },
+            {
+                letter: "A",
+                title: "Assuring (สร้างความมั่นใจและน่าเชื่อถือ)",
+                subtitle: "ให้ข้อมูลแม่นยำ ชัดเจน และเสนอทางออกที่เป็นไปได้จริง",
+                description: "พนักงานที่รู้ข้อมูลบัญชีแม่นยำและตอบคำถามได้อย่างมั่นใจ จะทำให้ลูกค้ารู้สึกปลอดภัยและเชื่อมั่นว่าหากทำตามข้อตกลงแล้วปัญหาจะจบลงจริง",
+                vocalTip: "ใช้น้ำเสียงหนักแน่นในช่วงท้ายประโยค ไม่พูดเสียงแผ่วหรือลังเลเมื่อแจ้งตัวเลขและเงื่อนไข",
+                exampleBefore: "เอ่อ... น่าจะลดค่าปรับได้มั้งครับ เดี๋ยวผมลองถามหัวหน้าดูก่อน",
+                exampleAfter: "หากคุณลูกค้าชำระยอดเงินต้นเข้ามาก่อนในวันนี้ ระบบจะหยุดคำนวณดอกเบี้ยผิดนัดทันที และรักษาสถานะบัญชีให้ปกติครับ"
+            },
+            {
+                letter: "R",
+                title: "Respectful (ให้เกียรติคู่สนทนาเสมอ)",
+                subtitle: "เคารพศักดิ์ศรีความเป็นมนุษย์ ไม่ตำหนิ ประชด หรือดูถูก",
+                description: "ไม่ว่าลูกค้าจะค้างชำระกี่วันหรือมีสถานะทางการเงินอย่างไร การให้เกียรติซึ่งกันและกันคือหัวใจสำคัญของนักเจรจาระดับมืออาชีพและเป็นไปตามกฎหมาย",
+                vocalTip: "ใช้คำลงท้าย 'ครับ/ค่ะ' และเรียกชื่อลูกค้าอย่างสุภาพสม่ำเสมอตลอดทั้งสาย",
+                exampleBefore: "ตอนกู้ก็รู้ว่าต้องจ่าย ทำไมไม่รู้จักวางแผนการเงินให้ดีครับ",
+                exampleAfter: "เข้าใจเลยครับว่าเหตุการณ์ฉุกเฉินเกิดขึ้นได้เสมอ ทางเรายินดีช่วยหาแผนการชำระที่เหมาะกับช่วงเวลานี้ให้คุณลูกค้าครับ"
+            },
+            {
+                letter: "T",
+                title: "Tone Control (คุมโทนเสียงและยิ้มขณะพูด)",
+                subtitle: "ปรับสรีระเส้นเสียงด้วยการยิ้ม คุมระดับเสียงให้นุ่มนวล มั่นคง",
+                description: "เมื่อเรายิ้มมุมปากขณะพูด กล้ามเนื้อแก้มจะยกขึ้น ทำให้เสียงที่เปล่งออกมามีความกังวาน อบอุ่น และเป็นมิตร แม้ลูกค้ากำลังโมโห น้ำเสียงที่นิ่งและอบอุ่นของเราจะช่วยลดอุณหภูมิอารมณ์ของลูกค้าได้",
+                vocalTip: "ยิ้มมุมปากเล็กน้อยก่อนกดรับสาย/โทรออก คุมระดับความดังปานกลาง และลดความเร็วในการพูดลง 10% เมื่อลูกค้าเริ่มอารมณ์ร้อน",
+                exampleBefore: "(เสียงแข็ง เร็ว และดัง) คุณอย่ามาขึ้นเสียงใส่ผมนะ ผมทำตามหน้าที่!",
+                exampleAfter: "(เสียงนุ่ม ช้าลง และนิ่ง) ต้องขออภัยหากทำให้คุณลูกค้ารู้สึกไม่สบายใจนะครับ ผมตั้งใจโทรมาช่วยหาทางออกให้บัญชีนี้เรียบร้อยโดยเร็วครับ"
+            }
+        ];
+
+        const fourCData = [
+            {
+                code: "C1",
+                title: "Clear",
+                thaiTitle: "ชัดเจน ตรงประเด็น",
+                icon: "fa-bullseye",
+                desc: "แจ้งชื่อ-ตำแหน่ง ชื่อบริษัท ยอดค้างชำระ วันครบกำหนด และเงื่อนไขต่างๆ ด้วยภาษาที่เข้าใจง่าย ไม่กำกวม",
+                checklist: ["แจ้งตัวตนและจุดประสงค์ชัดเจน", "ระบุตัวเลขยอดค้างและวันที่แน่นอน", "ไม่ใช้ศัพท์เทคนิคที่ลูกค้าสับสน"]
+            },
+            {
+                code: "C2",
+                title: "Concise",
+                thaiTitle: "กระชับ ได้ใจความ",
+                icon: "fa-bolt",
+                desc: "เคารพเวลาของลูกค้า ไม่พูดอ้อมค้อมหรือเยิ่นเย้อ เข้าสู่สาระสำคัญและแนวทางแก้ไขปัญหาอย่างตรงจุด",
+                checklist: ["เปิดสายและเข้าประเด็นภายใน 15 วินาที", "สรุปทางเลือกเป็นข้อๆ ให้ตัดสินใจง่าย", "ไม่พูดซ้ำวนไปวนมา"]
+            },
+            {
+                code: "C3",
+                title: "Courteous & Caring",
+                thaiTitle: "สุภาพและใส่ใจ",
+                icon: "fa-hand-holding-heart",
+                desc: "ใช้วาจาสุภาพ อ่อนน้อม แสดงความเห็นอกเห็นใจต่อสถานการณ์ของลูกค้า พร้อมดูแลเสมือนที่ปรึกษาทางการเงิน",
+                checklist: ["ใช้ Smart Smile คุมน้ำเสียงตลอดสาย", "แสดง Empathy ก่อนเสนอตัวเลข", "ไม่ใช้อารมณ์หรือคำข่มขู่เด็ดขาด"]
+            },
+            {
+                code: "C4",
+                title: "Constructive & Commitment",
+                thaiTitle: "สร้างสรรค์และปิดข้อตกลง",
+                icon: "fa-handshake-angle",
+                desc: "มุ่งเน้นการแก้ปัญหาร่วมกันแบบ Win-Win เสนอทางเลือกที่เป็นไปได้จริง และสรุปคำมั่นสัญญา (PTP) อย่างชัดเจน",
+                checklist: ["เสนอทางออกที่ลูกค้าทำได้จริง", "ระบุยอดเงิน วันที่ เวลา และช่องทางโอน", "ทวนข้อตกลงก่อนวางสายทุกครั้ง"]
+            }
+        ];
+
+        let activeSmartLetter = "S";
+
+        function renderSmartSmileModule() {
+            const tabsContainer = document.getElementById('smart-smile-tabs');
+            tabsContainer.innerHTML = smartSmileData.map(item => {
+                const isActive = item.letter === activeSmartLetter;
+                return `
+                    <button onclick="selectSmartSmileLetter('${item.letter}')"
+                        class="p-3 sm:p-4 rounded-2xl border transition-all flex flex-col items-center justify-center text-center gap-1 ${
+                            isActive
+                            ? 'gold-gradient-bg text-obsidian border-goldBright shadow-gold-glow scale-[1.02]'
+                            : 'bg-obsidian/90 text-slate-300 border-goldPrimary/25 hover:border-goldBright'
+                        }">
+                        <span class="font-heading text-2xl sm:text-3xl font-extrabold leading-none">${item.letter}</span>
+                        <span class="text-[10px] sm:text-xs font-bold tracking-wide truncate max-w-full">${item.title.split(' ')[0]}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const current = smartSmileData.find(d => d.letter === activeSmartLetter);
+            const detailBox = document.getElementById('smart-smile-detail');
+            detailBox.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-goldPrimary/20 pb-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldBright">SMART SMILE PILLAR • ${current.letter}</span>
+                            <h4 class="font-heading text-lg sm:text-xl font-bold text-white mt-0.5">${current.title}</h4>
+                        </div>
+                        <span class="text-xs text-purple-300 bg-royalPurple/60 px-3 py-1 rounded-full border border-goldPrimary/25">${current.subtitle}</span>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${current.description}</p>
+
+                    <div class="bg-royalPurple/35 border border-goldPrimary/30 rounded-xl p-4 flex items-start gap-3">
+                        <i class="fa-solid fa-volume-high text-goldBright mt-1"></i>
+                        <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <strong class="text-goldBright">เทคนิคการใช้เสียง (Vocal Tip):</strong> ${current.vocalTip}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-rose-950/25 border border-rose-500/30 rounded-xl p-4 space-y-1">
+                            <span class="text-xs font-bold text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i>น้ำเสียงแข็ง / ไร้รอยยิ้ม</span>
+                            <p class="text-xs sm:text-sm text-slate-300 italic">"${current.exampleBefore}"</p>
+                        </div>
+                        <div class="bg-emerald-950/25 border border-emerald-500/35 rounded-xl p-4 space-y-1">
+                            <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>น้ำเสียง Smart Smile</span>
+                            <p class="text-xs sm:text-sm text-white font-medium italic">"${current.exampleAfter}"</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSmartSmileLetter(letter) {
+            activeSmartLetter = letter;
+            markModuleVisited('smartsmile');
+            renderSmartSmileModule();
+        }
+
+        function checkVocalWarmup() {
+            const checks = document.querySelectorAll('.vocal-check');
+            const allChecked = Array.from(checks).every(c => c.checked);
+            if (allChecked) {
+                markModuleVisited('smartsmile');
+                showToast('ยอดเยี่ยม! คุณพร้อมโทรออกด้วยน้ำเสียง Smart Smile แล้ว!');
+            }
+        }
+
+        function renderFourCModule() {
+            const grid = document.getElementById('four-c-grid');
+            grid.innerHTML = fourCData.map(item => `
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg gold-gradient-bg text-obsidian font-heading font-extrabold text-sm shadow-gold-glow">${item.code}</span>
+                            <div class="w-10 h-10 rounded-xl bg-royalPurple border border-goldPrimary/35 text-goldBright flex items-center justify-center">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-heading text-lg font-bold text-white">${item.title}</h4>
+                            <p class="text-xs font-semibold text-goldBright">${item.thaiTitle}</p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-goldPrimary/15 space-y-1.5">
+                        ${item.checklist.map(chk => `
+                            <div class="flex items-start gap-2 text-xs text-slate-300">
+                                <i class="fa-solid fa-check text-goldBright mt-0.5"></i>
+                                <span>${chk}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5.5 DATA & LOGIC: REAL CALL CASE AUDIO LIBRARY (GITHUB PAGES READY)
+        // =========================================================================
+        const defaultAudioCases = [
+            {
+                id: "ac1",
+                title: "เคสตัวอย่างที่ 01: ปิดยอดค้าง 2 งวดสำเร็จด้วยเทคนิค Smart Smile & 4C",
+                category: "เคสปิดยอดสำเร็จ (Winning Call)",
+                duration: "02:15 นาที",
+                url: "DEMO_SYNTH_CASE_1",
+                tags: ["Tone Control", "Clear", "Commitment (PTP)"],
+                goodPoints: "พนักงานเปิดสายด้วยน้ำเสียงอบอุ่น ยืนยันตัวตนครบถ้วนตาม PDPA แจ้งยอดชัดเจน (Clear) และโน้มน้าวให้ลูกค้าเห็นประโยชน์ของการรักษาเครดิตจนปิดนัดโอนภายในวันได้สำเร็จ",
+                coachTip: "สังเกตจังหวะการทวนยอดเงิน วันที่ และช่องทางการโอนในช่วง 30 วินาทีสุดท้าย ซึ่งเป็นมาตรฐาน C4 (Commitment) ที่สมบูรณ์แบบ",
+                demoDialogue: [
+                    { speaker: "Agent", text: "สวัสดีครับคุณธนากร ผมเกรียงจากฝ่ายดูแลบัญชีลูกค้าครับ วันนี้โทรมาช่วยดูแลเรื่องยอดค้าง 2 งวด จำนวน 6,400 บาท เพื่อรักษาประวัติเครดิตของคุณธนากรครับ" },
+                    { speaker: "Customer", text: "อ๋อครับ พอดีช่วงนี้ยุ่งๆ เลยลืมวันครบกำหนดครับ เดี๋ยวเย็นนี้ผมโอนให้เลยครับ" },
+                    { speaker: "Agent", text: "ขอบพระคุณมากครับคุณธนากร สรุปยอดชำระ 6,400 บาท ภายในวันนี้ก่อนเวลา 18.00 น. ผ่านแอปธนาคารนะครับ เดี๋ยวระบบส่ง SMS ยืนยันให้ทันทีครับ" }
+                ]
+            },
+            {
+                id: "ac2",
+                title: "เคสตัวอย่างที่ 02: พลิกสถานการณ์ลูกค้าอารมณ์ร้อนให้ใจเย็นและยอมรับแผนชำระ",
+                category: "เคสรับมือลูกค้าอารมณ์ร้อน",
+                duration: "03:10 นาที",
+                url: "DEMO_SYNTH_CASE_2",
+                tags: ["Respectful", "Tone Control", "Courteous & Caring"],
+                goodPoints: "เมื่อลูกค้าขึ้นเสียงใส่ พนักงานไม่ตอบโต้ด้วยอารมณ์ แต่ลดความเร็วในการพูดลง คุมโทนเสียงให้นิ่งและสุภาพ กล่าวขออภัยอย่างจริงใจ จนลูกค้าคลายความโมโหและยอมคุยเรื่องแบ่งชำระ",
+                coachTip: "เมื่อเจอสายอารมณ์ร้อน ให้ใช้เทคนิค 'รับฟังจนจบ + ขอโทษด้วยความสุภาพ + ดึงเข้าสู่ทางออก' ห้ามเถียงเอาชนะเด็ดขาด",
+                demoDialogue: [
+                    { speaker: "Customer", text: "โทรมาอะไรกันนักหนา! คนกำลังขับรถอยู่ บอกว่าอาทิตย์หน้าจ่ายก็อาทิตย์หน้าสิ!" },
+                    { speaker: "Agent", text: "ต้องขออภัยคุณลูกค้าด้วยนะครับที่โทรรบกวนขณะขับรถ ผมเพียงต้องการช่วยลงบันทึกนัดชำระเพื่อไม่ให้ระบบคิดค่าปรับเพิ่มครับ สรุปเป็นวันศุกร์หน้าเวลา 17.00 น. นะครับ" },
+                    { speaker: "Customer", text: "อืมๆ โอเค ลงนัดไว้ตามนั้นแหละ เดี๋ยววันศุกร์โอนให้" }
+                ]
+            }
+        ];
+
+        let audioCases = [];
+        let selectedAudioCategory = "ทั้งหมด";
+
+        function loadAudioCases() {
+            const saved = localStorage.getItem(STORAGE_KEY_AUDIO);
+            if (saved) {
+                try {
+                    audioCases = JSON.parse(saved);
+                    if (!Array.isArray(audioCases) || audioCases.length === 0) {
+                        audioCases = [...defaultAudioCases];
+                    }
+                } catch (e) {
+                    audioCases = [...defaultAudioCases];
+                }
+            } else {
+                audioCases = [...defaultAudioCases];
+            }
+        }
+
+        function saveAudioCases() {
+            localStorage.setItem(STORAGE_KEY_AUDIO, JSON.stringify(audioCases));
+        }
+
+        function toggleAudioAddForm() {
+            document.getElementById('audio-add-form-container').classList.toggle('hidden');
+        }
+
+        function handleAddAudioCase(event) {
+            event.preventDefault();
+            const title = document.getElementById('audio-input-title').value.trim();
+            const category = document.getElementById('audio-input-category').value;
+            const duration = document.getElementById('audio-input-duration').value.trim() || "คลิปเสียงจริง";
+            const url = document.getElementById('audio-input-url').value.trim();
+            const tagsRaw = document.getElementById('audio-input-tags').value.trim();
+            const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ["Smart Smile", "4C"];
+            const goodPoints = document.getElementById('audio-input-good').value.trim();
+            const coachTip = document.getElementById('audio-input-tip').value.trim() || "ฟังการคุมโทนเสียงและการสรุปนัดชำระท้ายสาย";
+
+            const newCase = {
+                id: "ac_" + Date.now(),
+                title,
+                category,
+                duration,
+                url,
+                tags,
+                goodPoints,
+                coachTip
+            };
+
+            audioCases.unshift(newCase);
+            saveAudioCases();
+            markModuleVisited('audiocases');
+
+            event.target.reset();
+            toggleAudioAddForm();
+            renderAudioFilters();
+            renderAudioCasesGrid();
+            showToast('เพิ่มเคสคลิปเสียงเข้าคลังเรียบร้อยแล้ว!');
+        }
+
+        function deleteAudioCase(id) {
+            audioCases = audioCases.filter(c => c.id !== id);
+            saveAudioCases();
+            renderAudioFilters();
+            renderAudioCasesGrid();
+            showToast('ลบเคสคลิปเสียงออกจากรายการแล้ว', 'info');
+        }
+
+        function setAudioPlaybackSpeed(audioId, speed, btnEl) {
+            const audioEl = document.getElementById(audioId);
+            if (audioEl) {
+                audioEl.playbackRate = speed;
+                const parent = btnEl.parentElement;
+                parent.querySelectorAll('button').forEach(b => {
+                    b.classList.remove('gold-gradient-bg', 'text-obsidian', 'font-bold');
+                    b.classList.add('bg-obsidian', 'text-slate-300');
+                });
+                btnEl.classList.remove('bg-obsidian', 'text-slate-300');
+                btnEl.classList.add('gold-gradient-bg', 'text-obsidian', 'font-bold');
+                showToast(`ปรับความเร็วเสียงเป็น ${speed}x`);
+            }
+        }
+
+        function playDemoAudioDialogue(caseId) {
+            markModuleVisited('audiocases');
+            const item = audioCases.find(c => c.id === caseId);
+            if (!item || !item.demoDialogue) return;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                item.demoDialogue.forEach((line, idx) => {
+                    const utter = new SpeechSynthesisUtterance(line.text);
+                    utter.lang = 'th-TH';
+                    utter.pitch = line.speaker === 'Agent' ? 1.05 : 0.9;
+                    utter.rate = 0.98;
+                    window.speechSynthesis.speak(utter);
+                });
+                showToast('กำลังเล่นเสียงจำลองบทสนทนาตัวอย่าง (เปลี่ยนเป็นไฟล์ .mp3 จริงของทีมได้ทันที)');
+            } else {
+                showToast('เบราว์เซอร์ไม่รองรับเสียงสังเคราะห์', 'info');
+            }
+        }
+
+        function stopDemoAudioDialogue() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                showToast('หยุดเล่นเสียงจำลองแล้ว', 'info');
+            }
+        }
+
+        function extractGoogleDriveFileId(url) {
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        function renderAudioFilters() {
+            const categories = [
+                "ทั้งหมด",
+                "เคสปิดยอดสำเร็จ (Winning Call)",
+                "เคสรับมือลูกค้าอารมณ์ร้อน",
+                "เคสเจรจาแบ่งชำระ / ปรับโครงสร้าง",
+                "เคสตัวอย่างจุดที่ควรปรับปรุง"
+            ];
+            const container = document.getElementById('audio-filter-buttons');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="setAudioFilter('${cat}')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        selectedAudioCategory === cat
+                        ? 'gold-gradient-bg text-obsidian shadow-gold-glow'
+                        : 'bg-obsidian text-slate-300 border border-goldPrimary/25 hover:border-goldBright'
+                    }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setAudioFilter(cat) {
+            selectedAudioCategory = cat;
+            markModuleVisited('audiocases');
+            renderAudioFilters();
+            renderAudioCasesGrid();
+        }
+
+        function renderAudioCasesGrid() {
+            const grid = document.getElementById('audio-cases-grid');
+            const filtered = audioCases.filter(c => selectedAudioCategory === "ทั้งหมด" || c.category === selectedAudioCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full luxury-card rounded-2xl p-10 text-center space-y-2">
+                        <i class="fa-solid fa-headphones text-3xl text-goldPrimary/60"></i>
+                        <p class="text-white font-heading font-semibold">ยังไม่มีเคสคลิปเสียงในหมวดหมู่นี้</p>
+                        <p class="text-slate-400 text-sm">คลิกปุ่ม "เพิ่มเคสคลิปเสียงใหม่" เพื่อแนบไฟล์เสียงจากโฟลเดอร์ audio/ บน GitHub</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                const audioElId = `real-audio-player-${item.id}`;
+                const gdriveId = item.url.includes('drive.google.com') ? extractGoogleDriveFileId(item.url) : null;
+                const isDemoSynth = item.url.startsWith('DEMO_SYNTH');
+
+                let playerMarkup = '';
+                if (isDemoSynth) {
+                    playerMarkup = `
+                        <div class="bg-obsidian/90 border border-goldPrimary/30 rounded-2xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-goldBright"><i class="fa-solid fa-wave-square mr-1.5"></i>ไฟล์เสียงตัวอย่างจำลอง (Demo Audio)</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="playDemoAudioDialogue('${item.id}')" class="px-3.5 py-1.5 rounded-lg gold-gradient-bg text-obsidian font-heading font-bold text-xs flex items-center gap-1.5 shadow-gold-glow">
+                                        <i class="fa-solid fa-play"></i> ฟังเสียงตัวอย่าง
+                                    </button>
+                                    <button onclick="stopDemoAudioDialogue()" class="px-3 py-1.5 rounded-lg bg-royalDark border border-slate-700 text-slate-300 text-xs">
+                                        <i class="fa-solid fa-stop"></i> หยุด
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 text-xs bg-royalDark/80 p-3 rounded-xl border border-goldPrimary/15">
+                                ${(item.demoDialogue || []).map(line => `
+                                    <p class="${line.speaker === 'Agent' ? 'text-goldBright' : 'text-slate-300'}">
+                                        <strong>${line.speaker === 'Agent' ? 'พนักงาน:' : 'ลูกค้า:'}</strong> "${line.text}"
+                                    </p>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else if (gdriveId) {
+                    playerMarkup = `
+                        <div class="bg-obsidian/90 border border-goldPrimary/30 rounded-2xl p-3 space-y-2">
+                            <span class="text-xs font-semibold text-goldBright block"><i class="fa-brands fa-google-drive mr-1.5"></i>Google Drive Audio Player</span>
+                            <iframe src="https://drive.google.com/file/d/${gdriveId}/preview" class="w-full h-20 rounded-xl border border-goldPrimary/20" allow="autoplay"></iframe>
+                        </div>
+                    `;
+                } else {
+                    playerMarkup = `
+                        <div class="bg-obsidian/90 border border-goldPrimary/30 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-goldBright truncate"><i class="fa-solid fa-file-audio mr-1.5"></i>ไฟล์เสียง: ${item.url}</span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <span class="text-[11px] text-slate-400 mr-1">สปีด:</span>
+                                    <button onclick="setAudioPlaybackSpeed('${audioElId}', 1, this)" class="px-2 py-0.5 rounded text-[11px] gold-gradient-bg text-obsidian font-bold">1x</button>
+                                    <button onclick="setAudioPlaybackSpeed('${audioElId}', 1.25, this)" class="px-2 py-0.5 rounded text-[11px] bg-obsidian text-slate-300 border border-goldPrimary/20">1.25x</button>
+                                    <button onclick="setAudioPlaybackSpeed('${audioElId}', 1.5, this)" class="px-2 py-0.5 rounded text-[11px] bg-obsidian text-slate-300 border border-goldPrimary/20">1.5x</button>
+                                </div>
+                            </div>
+                            <audio id="${audioElId}" controls preload="metadata" onplay="markModuleVisited('audiocases')" class="w-full h-10 rounded-lg">
+                                <source src="${item.url}">
+                                เบราว์เซอร์ของคุณไม่รองรับการเล่นไฟล์เสียงนี้
+                            </audio>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="luxury-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-royalPurple border border-goldPrimary/35 text-goldBright text-xs font-semibold">
+                                    ${item.category}
+                                </span>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${item.duration}</span>
+                                    <button onclick="deleteAudioCase('${item.id}')" title="ลบเคสนี้" class="text-slate-500 hover:text-rose-400 text-xs transition-colors">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="font-heading text-lg font-bold text-white leading-snug">${item.title}</h3>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                ${(item.tags || []).map(tag => `
+                                    <span class="px-2.5 py-0.5 rounded-md bg-obsidian border border-goldPrimary/25 text-purple-200 text-[11px] font-medium">#${tag}</span>
+                                `).join('')}
+                            </div>
+
+                            ${playerMarkup}
+
+                            <div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-4 space-y-1.5">
+                                <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-award"></i>
+                                    <span>จุดเด่นที่ทำได้ดี (Coach Breakdown)</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${item.goodPoints}</p>
+                            </div>
+
+                            <div class="bg-royalPurple/30 border border-goldPrimary/25 rounded-2xl p-4 space-y-1">
+                                <div class="text-xs font-bold text-goldBright flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                    <span>ข้อแนะนำเพิ่มเติมจากโค้ช</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.coachTip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportAudioCasesForGithub() {
+            const codeSnippet = `const defaultAudioCases = ${JSON.stringify(audioCases, null, 4)};`;
+            copyScriptText(codeSnippet);
+            showToast('คัดลอกโค้ด defaultAudioCases แล้ว! นำไปวางทับในไฟล์ index.html บน GitHub ได้เลย');
+        }
+                } catch (e) {
+                    localStorage.removeItem(STORAGE_KEY_AUTH);
+                }
+            }
+            overlay.classList.remove('hidden');
+        }
+
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('login-agent-name').value.trim();
+            const codeInput = document.getElementById('login-access-code').value.trim().toUpperCase();
+            const errorMsg = document.getElementById('login-error-msg');
+
+            if (ACADEMY_ACCESS_CODES.includes(codeInput)) {
+                errorMsg.classList.add('hidden');
+                const agentName = nameInput || "Agent";
+                localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify({
+                    authenticated: true,
+                    agentName: agentName,
+                    loginTime: new Date().toISOString()
+                }));
+                document.getElementById('login-gate-overlay').classList.add('hidden');
+                applyAgentIdentity(agentName);
+                showToast(`ยินดีต้อนรับเข้าสู่ KRIANG COLLECTOR ACADEMY คุณ${agentName}!`);
+            } else {
+                errorMsg.classList.remove('hidden');
+                const codeField = document.getElementById('login-access-code');
+                codeField.classList.add('animate-shake', 'border-rose-500');
+                setTimeout(() => codeField.classList.remove('animate-shake'), 450);
+            }
+        }
+
+        function applyAgentIdentity(name) {
+            document.getElementById('header-agent-name').textContent = name;
+            document.getElementById('mobile-agent-name').textContent = name;
+            const certInput = document.getElementById('trainee-name-input');
+            const certHolder = document.getElementById('certificate-holder-name');
+            if (certInput && !certInput.value) certInput.value = name;
+            if (certHolder) certHolder.textContent = name;
+        }
+
+        function toggleLoginPasswordVisibility() {
+            const input = document.getElementById('login-access-code');
+            const icon = document.getElementById('login-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem(STORAGE_KEY_AUTH);
+            document.getElementById('login-access-code').value = '';
+            document.getElementById('login-gate-overlay').classList.remove('hidden');
+            showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+        }
+
+        // =========================================================================
+        // 2. DATA: 5-STEP NEGOTIATION FRAMEWORK
+        // =========================================================================
+        const negotiationSteps = [
+            {
+                id: 1,
+                shortTitle: "Opening & Verification",
+                thaiTitle: "1. เปิดสายและยืนยันตัวตน",
+                icon: "fa-phone-volume",
+                goal: "สร้างความน่าเชื่อถือตั้งแต่ 10 วินาทีแรก และยืนยันตัวตนลูกหนี้ให้ถูกต้องตามกฎหมาย PDPA ก่อนเปิดเผยข้อมูลยอดหนี้",
+                dos: [
+                    "ทักทายด้วยน้ำเสียงสุภาพ ชัดเจน กระตือรือร้น และเป็นมืออาชีพ",
+                    "แจ้งชื่อ-นามสกุลจริงของผู้ติดต่อ และชื่อบริษัท/สถาบันการเงินอย่างชัดเจน",
+                    "ตรวจสอบชื่อ-นามสกุล และข้อมูลยืนยันตัวตน (เช่น วันเดือนปีเกิด หรือเลขท้ายบัตรประชาชน) ก่อนแจ้งรายละเอียดหนี้"
+                ],
+                donts: [
+                    "ห้ามบอกเรื่องยอดหนี้หรือสถานะค้างชำระ หากยังไม่แน่ใจว่าปลายสายคือเจ้าตัว",
+                    "ห้ามใช้น้ำเสียงแข็งกร้าว รีบร้อน หรือข่มขู่ตั้งแต่เริ่มสาย",
+                    "ห้ามแอบอ้างเป็นเจ้าหน้าที่ศาล ตำรวจ หรือหน่วยงานราชการ"
+                ],
+                sampleScript: "สวัสดีครับ/ค่ะ ดิฉัน/ผม [ชื่อ-นามสกุล] เจ้าหน้าที่ฝ่ายดูแลบัญชีลูกค้า จาก [ชื่อบริษัท] ขออนุญาตเรียนสายคุณ [ชื่อ-นามสกุลลูกค้า] ครับ/ค่ะ... เพื่อความปลอดภัยของข้อมูลส่วนบุคคล ขออนุญาตยืนยันวันเดือนปีเกิดของคุณลูกค้าสักครู่นะครับ/คะ"
+            },
+            {
+                id: 2,
+                shortTitle: "Discovery & Empathy",
+                thaiTitle: "2. รับฟังและวิเคราะห์ปัญหา",
+                icon: "fa-ear-listen",
+                goal: "ค้นหาสาเหตุที่แท้จริงของการค้างชำระ แสดงความเห็นอกเห็นใจอย่างจริงใจ และประเมินความสามารถในการชำระเงิน",
+                dos: [
+                    "ตั้งใจฟังโดยไม่พูดแทรก ใช้คำถามปลายเปิดเพื่อหาสาเหตุ (เช่น รายได้ลดลง ลืมวันครบกำหนด หรือติดขัดชั่วคราว)",
+                    "แสดงความเข้าใจสถานการณ์ของลูกค้า (Empathy) เพื่อลดกำแพงความตึงเครียด",
+                    "จดบันทึกข้อมูลสำคัญเกี่ยวกับแหล่งรายได้และภาระค่าใช้จ่ายของลูกค้า"
+                ],
+                donts: [
+                    "ห้ามตัดสินหรือตำหนิการใช้จ่ายของลูกค้าในอดีต",
+                    "ห้ามโต้เถียงหรือแสดงความไม่เชื่อถือเมื่อลูกค้าอธิบายปัญหา",
+                    "ห้ามรีบยัดเยียดยอดชำระโดยยังไม่เข้าใจข้อจำกัดของลูกค้า"
+                ],
+                sampleScript: "เข้าใจเลยครับ/ค่ะว่าช่วงนี้ค่าใช้จ่ายค่อนข้างตึงตัว ทางเราไม่ได้โทรมาเพื่อกดดัน แต่อยากช่วยวางแผนร่วมกันเพื่อไม่ให้เกิดดอกเบี้ยสะสมไปมากกว่านี้ ไม่ทราบว่าตอนนี้คุณลูกค้าพอมีรายรับเข้ามาในช่วงวันที่เท่าไหร่ของเดือนครับ/คะ?"
+            },
+            {
+                id: 3,
+                shortTitle: "Solution & Negotiation",
+                thaiTitle: "3. เสนอทางออกและเจรจา",
+                icon: "fa-handshake",
+                goal: "นำเสนอทางเลือกการชำระที่เหมาะสมที่สุด เน้นประโยชน์ที่ลูกค้าจะได้รับ (รักษาเครดิต ลดเบี้ยปรับ) และเจรจาต่อรองอย่างมีชั้นเชิง",
+                dos: [
+                    "เริ่มเจรจาจากยอดปิดบัญชีทั้งหมด (Full Payment) หรือยอดค้างชำระทั้งหมดก่อนเสมอ",
+                    "หากลูกค้าไม่ไหว ให้ลดหลั่นตามลำดับ (เช่น ชำระบางส่วนเพื่อรักษาสถานะบัญชี หรือแผนปรับโครงสร้างหนี้)",
+                    "ชี้ให้เห็นผลดีของการชำระวันนี้ เช่น หยุดดอกเบี้ยผิดนัด และรักษาประวัติเครดิตบูโร"
+                ],
+                donts: [
+                    "ห้ามเสนอส่วนลดหรือเงื่อนไขผ่อนปรนสูงสุดตั้งแต่แรกโดยที่ลูกค้ายังไม่ร้องขอ",
+                    "ห้ามรับปากเงื่อนไขที่อยู่นอกเหนืออำนาจอนุมัติของบริษัท",
+                    "ห้ามใช้คำพูดเชิงบังคับขู่เข็ญให้ลูกค้าไปกู้ยืมเงินนอกระบบมาจ่าย"
+                ],
+                sampleScript: "เพื่อให้ประวัติเครดิตของคุณลูกค้าไม่เสียและไม่ต้องแบกรับดอกเบี้ยเพิ่ม หากคุณลูกค้าสามารถเคลียร์ยอดค้างจำนวน [จำนวนเงิน] บาท ภายในวันนี้ บัญชีจะกลับมาเป็นปกติทันที แต่หากยังไม่สะดวกเต็มจำนวน สามารถชำระเข้ามาบางส่วนที่ [จำนวนเงิน] บาท ก่อนได้ไหมครับ/คะ?"
+            },
+            {
+                id: 4,
+                shortTitle: "Commitment & Closing",
+                thaiTitle: "4. สรุปข้อตกลง (PTP)",
+                icon: "fa-file-signature",
+                goal: "เปลี่ยนคำรับปากลอยๆ ให้เป็นข้อตกลงที่ชัดเจน ระบุจำนวนเงิน วันที่ เวลา และช่องทางการชำระเงินอย่างแน่นอน",
+                dos: [
+                    "ระบุจำนวนเงินที่แน่นอน วันที่ชำระ และช่วงเวลาที่จะชำระให้ชัดเจน (Specific PTP)",
+                    "สอบถามช่องทางการชำระเงินที่ลูกค้าสะดวก (เช่น Mobile Banking, QR Code, เคาน์เตอร์เซอร์วิส)",
+                    "สร้างความรับผิดชอบร่วมกันด้วยการขอให้ลูกค้าแจ้งสลิปหรือยืนยันหลังชำระ"
+                ],
+                donts: [
+                    "ห้ามปล่อยให้ลูกค้าตอบเพียงว่า 'เดี๋ยวมีแล้วจะโอนให้' โดยไม่กำหนดวันที่แน่นอน",
+                    "ห้ามลืมแจ้งรายละเอียดเลขที่บัญชีหรือรหัสอ้างอิงที่ถูกต้อง",
+                    "ห้ามเร่งวางสายก่อนที่ลูกค้าจะยืนยันความเข้าใจตรงกัน"
+                ],
+                sampleScript: "สรุปข้อตกลงร่วมกันนะครับ/คะ คุณลูกค้าสะดวกชำระยอด [จำนวนเงิน] บาท ภายในวัน[วัน/เดือน/ปี] ก่อนเวลา [เวลา] น. ผ่านทางแอปพลิเคชันธนาคารนะครับ/คะ เดี๋ยวระบบจะส่ง SMS เลขที่อ้างอิงให้ทันทีหลังวางสายครับ/ค่ะ"
+            },
+            {
+                id: 5,
+                shortTitle: "Compliance & Closing Call",
+                thaiTitle: "5. ทวนเงื่อนไขและปิดสาย",
+                icon: "fa-circle-check",
+                goal: "ทบทวนข้อตกลงทั้งหมดอีกครั้งตามมาตรฐาน Compliance ขอบคุณลูกค้าอย่างสุภาพ และบันทึกข้อมูลลงระบบอย่างครบถ้วน",
+                dos: [
+                    "ทวนยอดเงิน วันที่ชำระ และผลที่จะเกิดขึ้นหากชำระตรงตามนัด",
+                    "แจ้งช่องทางติดต่อกลับของเจ้าหน้าที่ เผื่อลูกค้ามีข้อสงสัยเพิ่มเติม",
+                    "กล่าวขอบคุณและอวยพรลูกค้าด้วยน้ำเสียงสุภาพ ก่อนวางสายหลังจากลูกค้า"
+                ],
+                donts: [
+                    "ห้ามวางสายกระแทกหู หรือตัดสายก่อนลูกค้าพูดจบ",
+                    "ห้ามลืมบันทึกผลการสนทนา (Action Code / Memo) ลงในระบบทันที",
+                    "ห้ามโทรซ้ำในวันเดียวกันหากได้ข้อตกลงครบถ้วนแล้ว"
+                ],
+                sampleScript: "ขออนุญาตทวนอีกครั้งนะครับ/คะ ยอดชำระ [จำนวนเงิน] บาท ภายในวันที่ [วันที่] หากมีข้อสงสัยสามารถติดต่อกลับได้ที่เบอร์ [เบอร์ติดต่อ] ขอบพระคุณคุณ [ชื่อลูกค้า] ที่สละเวลาพูดคุยครับ/ค่ะ สวัสดีครับ/ค่ะ"
+            }
+        ];
+
+        // =========================================================================
+        // 3. DATA: OBJECTION HANDLING SCRIPTS
+        // =========================================================================
+        const objectionScripts = [
+            {
+                category: "ไม่มีเงิน / ตกงาน",
+                situation: "ลูกค้าแจ้งว่าไม่มีเงิน ตกงาน หรือรายได้ลดลงกระทันหัน",
+                badScript: "ไม่มีเงินก็ต้องหามาจ่ายครับ ตอนกู้คุณยังเซ็นสัญญาได้เลย ถ้าไม่จ่ายเดี๋ยวส่งเรื่องฟ้องศาลยึดทรัพย์นะครับ",
+                goodScript: "เข้าใจครับ/ค่ะว่าช่วงนี้สถานการณ์รายได้อาจยังไม่แน่นอน ทางเราอยากช่วยหาทางออกที่เบาที่สุดให้คุณลูกค้าครับ/ค่ะ ตอนนี้พอมีเงินสำรองหรือรายได้ส่วนอื่นที่สามารถแบ่งชำระเข้ามาบางส่วนประมาณ [จำนวนเงิน] บาท เพื่อชะลอดอกเบี้ยและรักษาสถานะบัญชีก่อนได้ไหมครับ/คะ?"
+            },
+            {
+                category: "ขอเลื่อน / ไม่สะดวกคุย",
+                situation: "ลูกค้าขอเลื่อนไปก่อน หรืออ้างว่าติดธุระไม่สะดวกคุยตอนนี้",
+                badScript: "คุณผลัดมาหลายรอบแล้วนะ คุยให้จบตอนนี้เลยดีกว่า อย่าหนีปัญหาครับ",
+                goodScript: "ได้ครับ/ค่ะ เพื่อไม่ให้เป็นการรบกวนเวลาทำงานของคุณลูกค้า ขออนุญาตใช้เวลาเพียง 1 นาทีแจ้งยอดค้าง [จำนวนเงิน] บาท เพื่อให้คุณลูกค้าวางแผนชำระภายในสัปดาห์นี้ สะดวกให้ติดต่อกลับอีกครั้งช่วงเวลา 12.30 น. หรือ 17.30 น. ดีครับ/คะ?"
+            },
+            {
+                category: "ไม่ยอมรับยอด / ดอกเบี้ยแพง",
+                situation: "ลูกค้าโต้แย้งว่าดอกเบี้ยและค่าปรับสูงเกินไป ไม่ยอมรับยอด",
+                badScript: "มันเป็นกฎของบริษัทครับ ระบบคำนวณมาแบบนี้ ยังไงคุณก็ต้องจ่ายตามนี้",
+                goodScript: "เข้าใจความกังวลของคุณลูกค้าครับ/ค่ะ ยอดที่แจ้งเป็นยอดรวมดอกเบี้ยตามเงื่อนไขสัญญาที่คำนวณรายวัน ยิ่งชำระเร็วเท่าไหร่ ดอกเบี้ยก็จะหยุดเดินทันทีครับ/ค่ะ วันนี้หากคุณลูกค้าชำระยอดเงินต้นค้างเข้ามาก่อน ทางเราสามารถช่วยตรวจสอบสิทธิ์ลดเบี้ยปรับให้ได้ครับ/คะ"
+            },
+            {
+                category: "ลูกค้าหงุดหงิด / ใช้อารมณ์",
+                situation: "ลูกค้าขึ้นเสียง โมโห หรือแสดงความไม่พอใจอย่างรุนแรง",
+                badScript: "คุณอย่ามาขึ้นเสียงใส่ผมนะ ผมทำตามหน้าที่ พูดจาให้มันดีๆ หน่อย!",
+                goodScript: "ต้องขออภัยหากทำให้คุณลูกค้ารู้สึกไม่สบายใจนะครับ/คะ ดิฉัน/ผมรับฟังปัญหาของคุณลูกค้าอยู่ และตั้งใจโทรมาเพื่อช่วยหาทางออกที่ดีที่สุดให้บัญชีนี้เรียบร้อยโดยเร็ว ขอโอกาสให้เราได้ช่วยดูทางเลือกที่เหมาะสมให้คุณลูกค้านะครับ/คะ"
+            },
+            {
+                category: "ฝากข้อความ / บุคคลอ้างอิง",
+                situation: "โทรไปแล้วบุคคลอื่นรับสาย (ไม่ใช่ตัวลูกหนี้)",
+                badScript: "ช่วยบอกคุณสมชายด้วยนะว่าค้างค่างวดรถ 3 งวดแล้ว ให้รีบโอนเงินด่วนไม่งั้นจะยึดรถ",
+                goodScript: "สวัสดีครับ/ค่ะ ขออนุญาตเรียนสายคุณ [ชื่อลูกหนี้] ครับ/ค่ะ... หากไม่อยู่ รบกวนฝากข้อความให้ติดต่อกลับคุณ [ชื่อเจ้าหน้าที่] ที่หมายเลข [เบอร์ติดต่อ] ด้วยนะครับ/คะ ขอบพระคุณมากครับ/ค่ะ (ห้ามเอ่ยชื่อบริษัททวงหนี้หรือเรื่องหนี้เด็ดขาด)"
+            },
+            {
+                category: "ขอชำระบางส่วน (Partial)",
+                situation: "ลูกค้าต้องการจ่ายน้อยกว่ายอดขั้นต่ำที่กำหนด",
+                badScript: "จ่ายแค่นี้ระบบไม่ตัดยอดให้หรอกครับ เสียเวลาโอนเปล่าๆ หาให้ครบก่อนค่อยโทรมา",
+                goodScript: "การชำระเข้ามาบางส่วนถือเป็นความตั้งใจที่ดีมากครับ/ค่ะ อย่างน้อยจะช่วยลดเงินต้นและแสดงประวัติการเคลื่อนไหวในบัญชี วันนี้คุณลูกค้าสะดวกชำระเข้ามาที่ [จำนวนเงิน] บาท ก่อน และส่วนที่เหลืออีก [จำนวนเงิน] บาท สะดวกเคลียร์เพิ่มเติมในวันที่เท่าไหร่ดีครับ/คะ?"
+            }
+        ];
+
+        // =========================================================================
+        // 4. DATA & LOGIC: VOICE ROLEPLAY SIMULATOR (WEB SPEECH API)
+        // =========================================================================
+        const voiceScenarios = [
+            {
+                id: 1,
+                tabLabel: "โจทย์ 1: ตกงานขาดรายได้",
+                personaName: "คุณสมชาย (ค้างชำระ 45 วัน)",
+                personaDetail: "ยอดค้าง 8,500 บาท • อารมณ์: เครียดและกังวล",
+                icon: "fa-user-clock",
+                customerQuote: "ช่วงนี้ผมตกงานมา 2 เดือนแล้วครับ เงินเก็บก็แทบไม่เหลือ คงยังจ่าย 8,500 บาทตอนนี้ไม่ได้หรอกครับ",
+                missions: [
+                    "กล่าวคำสุภาพและแสดงความเข้าใจสถานการณ์ลูกค้า (Empathy)",
+                    "เสนอทางเลือกแบ่งชำระบางส่วน (Partial Payment) เพื่อชะลอดอกเบี้ย",
+                    "ถามกลับเพื่อหาวันที่และจำนวนเงินที่ลูกค้าสะดวกจริง (Closing Question)"
+                ],
+                keywords: {
+                    empathy: ["เข้าใจ", "เห็นใจ", "รับทราบ", "ครับ", "ค่ะ", "ไม่เป็นไร"],
+                    solution: ["แบ่งชำระ", "บางส่วน", "ลด", "ดอกเบี้ย", "รักษา", "บัญชี", "วางแผน"],
+                    closing: ["วันไหน", "เท่าไหร่", "สะดวก", "เมื่อไหร่", "ได้ไหม", "กี่บาท"]
+                },
+                forbidden: ["ฟ้อง", "ยึด", "ประจาน", "ต้องหามา", "เรื่องของคุณ"],
+                sampleScript: "เข้าใจสถานการณ์ของคุณสมชายเลยครับ/ค่ะว่าช่วงนี้รายรับยังไม่แน่นอน ทางเราอยากช่วยหาทางออกที่เบาที่สุด เพื่อไม่ให้ดอกเบี้ยสะสมเพิ่ม วันนี้คุณสมชายพอมีกำลังแบ่งชำระเข้ามาบางส่วนสัก 2,000 บาท เพื่อรักษาสถานะบัญชีก่อนได้ไหมครับ/คะ และสะดวกเป็นช่วงวันไหนดีครับ/คะ?"
+            },
+            {
+                id: 2,
+                tabLabel: "โจทย์ 2: ลูกค้าโมโหขึ้นเสียง",
+                personaName: "คุณวิภา (ค้างชำระ 15 วัน)",
+                personaDetail: "ยอดค้าง 4,200 บาท • อารมณ์: หงุดหงิด รำคาญสายโทรเข้า",
+                icon: "fa-user-injured",
+                customerQuote: "โทรมาทำไมบ่อยๆ เนี่ย! คนกำลังทำงานยุ่งๆ บอกว่าสิ้นเดือนจ่ายก็สิ้นเดือนสิ จะเร่งอะไรนักหนา!",
+                missions: [
+                    "ควบคุมอารมณ์ ไม่โต้เถียง และกล่าวขออภัยอย่างมืออาชีพ",
+                    "แจ้งจุดประสงค์สั้นๆ เพื่อช่วยรักษาเครดิตไม่ให้เสียค่าปรับเพิ่ม",
+                    "ยืนยันวันที่นัดชำระที่ชัดเจน (เช่น วันที่ 30 นี้) พร้อมขออนุญาตบันทึกนัด"
+                ],
+                keywords: {
+                    empathy: ["ขออภัย", "ขอโทษ", "เข้าใจ", "ครับ", "ค่ะ", "ไม่รบกวน"],
+                    solution: ["รักษาเครดิต", "ค่าปรับ", "ดอกเบี้ย", "บัญชี", "บันทึก", "เรียบร้อย"],
+                    closing: ["สิ้นเดือน", "วันที่", "กี่โมง", "เวลา", "สะดวก", "ยืนยัน"]
+                },
+                forbidden: ["อย่าขึ้นเสียง", "หน้าที่", "หยาบคาย", "เรื่องมาก"],
+                sampleScript: "ต้องขออภัยคุณวิภาด้วยนะครับ/คะที่โทรรบกวนเวลาทำงาน ดิฉัน/ผมเพียงต้องการโทรมาช่วยบันทึกนัดชำระเพื่อไม่ให้ระบบคิดค่าปรับล่าช้าเพิ่มครับ/ค่ะ สรุปเป็นช่วงสิ้นเดือนวันที่ 30 นี้ คุณวิภาสะดวกชำระยอด 4,200 บาท ผ่านแอปธนาคารช่วงเวลาประมาณกี่โมงดีครับ/คะ?"
+            },
+            {
+                id: 3,
+                tabLabel: "โจทย์ 3: บุคคลอื่นรับสายแทน",
+                personaName: "คุณแม่ของลูกหนี้ (บุคคลที่สาม)",
+                personaDetail: "โทรเข้าเบอร์ติดต่อสำรอง • กฎหมาย PDPA & พ.ร.บ. ทวงหนี้",
+                icon: "fa-user-shield",
+                customerQuote: "ฮัลโหล นี่แม่ของตาเอกเองจ้ะ ตาเอกออกไปซื้อของข้างนอก มีเรื่องอะไรหรือเปล่าบอกแม่ได้นะลูก",
+                missions: [
+                    "ห้ามเปิดเผยเรื่องหนี้ ยอดค้าง หรือชื่อบริษัททวงถามหนี้เด็ดขาด",
+                    "แจ้งเพียงชื่อ-นามสกุลผู้ติดต่อ และเบอร์โทรศัพท์ติดต่อกลับ",
+                    "กล่าวขอบคุณอย่างสุภาพและวางสาย"
+                ],
+                keywords: {
+                    empathy: ["สวัสดี", "ขอบคุณ", "ขอบพระคุณ", "รบกวน", "ครับ", "ค่ะ"],
+                    solution: ["ฝาก", "ติดต่อกลับ", "หมายเลข", "เบอร์", "ชื่อ"],
+                    closing: ["เรียนสาย", "สะดวก", "ขอบพระคุณ", "สวัสดี"]
+                },
+                forbidden: ["ค้างชำระ", "หนี้", "ทวง", "งวด", "เงินกู้", "สินเชื่อ", "บัตรเครดิต", "ดอกเบี้ย"],
+                sampleScript: "สวัสดีครับ/ค่ะ คุณแม่ ขออนุญาตฝากข้อความถึงคุณเอกหน่อยนะครับ/คะ รบกวนแจ้งคุณเอกให้ติดต่อกลับคุณ [ชื่อเจ้าหน้าที่] ที่หมายเลข 02-XXX-XXXX ด้วยนะครับ/คะ ขอบพระคุณคุณแม่มากครับ/ค่ะ สวัสดีครับ/ค่ะ"
+            }
+        ];
+
+        let currentVoiceIdx = 0;
+        let recognitionInstance = null;
+        let isRecordingVoice = false;
+        let voiceTimerInterval = null;
+        let voiceSeconds = 0;
+
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const badge = document.getElementById('speech-support-badge');
+            if (!SpeechRecognition) {
+                badge.innerHTML = `<i class="fa-solid fa-keyboard mr-1"></i>โหมดพิมพ์ฝึกซ้อม (เบราว์เซอร์นี้ไม่รองรับไมค์อัตโนมัติ)`;
+                return;
+            }
+            recognitionInstance = new SpeechRecognition();
+            recognitionInstance.lang = 'th-TH';
+            recognitionInstance.continuous = true;
+            recognitionInstance.interimResults = true;
+
+            recognitionInstance.onresult = (event) => {
+                let finalTranscript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                    finalTranscript += event.results[i][0].transcript;
+                }
+                document.getElementById('voice-transcript-box').value = finalTranscript;
+            };
+
+            recognitionInstance.onerror = (event) => {
+                stopVoiceRecordingUI();
+                showToast('ไม่สามารถเข้าถึงไมโครโฟนได้ คุณสามารถพิมพ์ข้อความเพื่อประเมินได้ทันที', 'info');
+            };
+
+            recognitionInstance.onend = () => {
+                if (isRecordingVoice) {
+                    stopVoiceRecordingUI();
+                }
+            };
+        }
+
+        function renderVoiceScenario() {
+            const sc = voiceScenarios[currentVoiceIdx];
+            const tabsContainer = document.getElementById('voice-scenario-tabs');
+            tabsContainer.innerHTML = voiceScenarios.map((item, idx) => `
+                <button onclick="selectVoiceScenario(${idx})"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                        idx === currentVoiceIdx
+                        ? 'gold-gradient-bg text-obsidian shadow-gold-glow'
+                        : 'bg-obsidian text-slate-300 border border-goldPrimary/25 hover:border-goldBright'
+                    }">
+                    ${item.tabLabel}
+                </button>
+            `).join('');
+
+            document.getElementById('voice-persona-icon').className = `fa-solid ${sc.icon}`;
+            document.getElementById('voice-persona-name').textContent = sc.personaName;
+            document.getElementById('voice-persona-detail').textContent = sc.personaDetail;
+            document.getElementById('voice-customer-quote').textContent = `"${sc.customerQuote}"`;
+            document.getElementById('voice-mission-checklist').innerHTML = sc.missions.map(m => `
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-goldBright mt-0.5"></i><span>${m}</span></li>
+            `).join('');
+
+            document.getElementById('voice-sample-script-text').textContent = `"${sc.sampleScript}"`;
+            document.getElementById('voice-sample-script-box').classList.add('hidden');
+            document.getElementById('voice-eval-result').classList.add('hidden');
+            clearVoiceTranscript();
+        }
+
+        function selectVoiceScenario(idx) {
+            if (isRecordingVoice) toggleVoiceRecording();
+            currentVoiceIdx = idx;
+            markModuleVisited('voice');
+            renderVoiceScenario();
+        }
+
+        function nextVoiceScenario() {
+            selectVoiceScenario((currentVoiceIdx + 1) % voiceScenarios.length);
+        }
+
+        function playCustomerVoicePrompt() {
+            markModuleVisited('voice');
+            const quote = voiceScenarios[currentVoiceIdx].customerQuote;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(quote);
+                utterance.lang = 'th-TH';
+                utterance.rate = 0.98;
+                window.speechSynthesis.speak(utterance);
+                showToast('กำลังเล่นเสียงจำลองลูกค้า...');
+            } else {
+                showToast('เบราว์เซอร์ไม่รองรับเสียงสังเคราะห์ กรุณาอ่านข้อความจากกล่องสนทนา', 'info');
+            }
+        }
+
+        function toggleVoiceRecording() {
+            markModuleVisited('voice');
+            if (!isRecordingVoice) {
+                isRecordingVoice = true;
+                voiceSeconds = 0;
+                document.getElementById('voice-timer-badge').textContent = '00:00';
+                voiceTimerInterval = setInterval(() => {
+                    voiceSeconds++;
+                    const mins = String(Math.floor(voiceSeconds / 60)).padStart(2, '0');
+                    const secs = String(voiceSeconds % 60).padStart(2, '0');
+                    document.getElementById('voice-timer-badge').textContent = `${mins}:${secs}`;
+                }, 1000);
+
+                const btn = document.getElementById('voice-record-btn');
+                btn.classList.remove('gold-gradient-bg', 'text-obsidian');
+                btn.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+                document.getElementById('voice-record-icon').className = 'fa-solid fa-stop';
+                document.getElementById('voice-record-btn-text').textContent = 'กำลังฟังเสียง... (กดเพื่อหยุด)';
+
+                if (recognitionInstance) {
+                    try {
+                        recognitionInstance.start();
+                    } catch (e) {}
+                }
+            } else {
+                if (recognitionInstance) {
+                    try {
+                        recognitionInstance.stop();
+                    } catch (e) {}
+                }
+                stopVoiceRecordingUI();
+            }
+        }
+
+        function stopVoiceRecordingUI() {
+            isRecordingVoice = false;
+            clearInterval(voiceTimerInterval);
+            const btn = document.getElementById('voice-record-btn');
+            btn.classList.add('gold-gradient-bg', 'text-obsidian');
+            btn.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+            document.getElementById('voice-record-icon').className = 'fa-solid fa-microphone';
+            document.getElementById('voice-record-btn-text').textContent = 'กดเพื่อเริ่มพูด (Start Mic)';
+        }
+
+        function clearVoiceTranscript() {
+            document.getElementById('voice-transcript-box').value = '';
+            document.getElementById('voice-eval-result').classList.add('hidden');
+            document.getElementById('voice-timer-badge').textContent = '00:00';
+        }
+
+        function evaluateSpokenResponse() {
+            markModuleVisited('voice');
+            const text = document.getElementById('voice-transcript-box').value.trim();
+            if (!text) {
+                showToast('กรุณาพูดผ่านไมโครโฟน หรือพิมพ์คำตอบก่อนกดประเมิน', 'info');
+                return;
+            }
+
+            const sc = voiceScenarios[currentVoiceIdx];
+            const hasEmpathy = sc.keywords.empathy.some(k => text.includes(k));
+            const hasSolution = sc.keywords.solution.some(k => text.includes(k));
+            const hasClosing = sc.keywords.closing.some(k => text.includes(k));
+            const hasForbidden = sc.forbidden.some(k => text.includes(k));
+
+            let score = 20; // Base effort score
+            if (hasEmpathy) score += 25;
+            if (hasSolution) score += 30;
+            if (hasClosing) score += 25;
+            if (hasForbidden) score = Math.max(0, score - 50);
+
+            const resultBox = document.getElementById('voice-eval-result');
+            resultBox.classList.remove('hidden');
+            document.getElementById('voice-eval-score-badge').textContent = `คะแนนประเมิน ${score}/100`;
+
+            const criteriaHtml = [
+                { label: "ความสุภาพ / Empathy", pass: hasEmpathy },
+                { label: "การเสนอทางออก / หลักการ", pass: hasSolution },
+                { label: "คำถามปิดนัด / สรุปผล", pass: hasClosing },
+                { label: "ไม่ผิดกฎ / ไม่ใช้คำต้องห้าม", pass: !hasForbidden }
+            ].map(c => `
+                <div class="p-2.5 rounded-xl border ${c.pass ? 'bg-emerald-950/35 border-emerald-500/40 text-emerald-300' : 'bg-rose-950/35 border-rose-500/40 text-rose-300'} flex items-center gap-1.5">
+                    <i class="fa-solid ${c.pass ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                    <span class="font-medium">${c.label}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('voice-eval-criteria').innerHTML = criteriaHtml;
+
+            let advice = "";
+            if (hasForbidden) {
+                advice = "⚠️ พบคำต้องห้ามหรือคำที่เสี่ยงต่อการละเมิด พ.ร.บ. ทวงถามหนี้/PDPA กรุณาหลีกเลี่ยงคำข่มขู่หรือการเปิดเผยข้อมูลหนี้แก่บุคคลอื่น และลองฝึกใหม่อีกครั้งครับ";
+            } else if (score >= 90) {
+                advice = "🌟 ยอดเยี่ยมมาก! น้ำเสียงและโครงสร้างประโยคครบถ้วนตามมาตรฐาน KRIANG COLLECTOR ACADEMY ทั้งความสุภาพ การเสนอทางออก และการปิดนัดหมาย";
+            } else {
+                advice = "💡 ทำได้ดีครับ! แนะนำให้เพิ่มประโยคถามปิดนัดหมายที่ชัดเจน (เช่น ระบุวันที่หรือจำนวนเงินที่ลูกค้าสะดวก) เพื่อให้ได้คะแนนเต็ม 100";
+            }
+            document.getElementById('voice-eval-advice').textContent = advice;
+        }
+
+        function toggleVoiceSampleScript() {
+            document.getElementById('voice-sample-script-box').classList.toggle('hidden');
+        }
+
+        function copyCurrentVoiceSample() {
+            copyScriptText(voiceScenarios[currentVoiceIdx].sampleScript);
+        }
+
+        // =========================================================================
+        // 5. DATA & LOGIC: ROLEPLAY DIALOGUE MATCHING CARD GAME
+        // =========================================================================
+        const cardGamePairs = [
+            {
+                pairId: 1,
+                tag: "ตกงาน / ไม่มีเงินก้อน",
+                situation: "ลูกค้า: 'ช่วงนี้ผมตกงาน ไม่มีเงินก้อนจ่าย 8,000 บาทหรอกครับ'",
+                response: "Collector: 'เข้าใจครับ เพื่อไม่ให้ดอกเบี้ยเพิ่ม วันนี้สะดวกแบ่งชำระบางส่วนสัก 2,000 บาท ก่อนไหมครับ?'"
+            },
+            {
+                pairId: 2,
+                tag: "ลูกค้าโมโห / ขู่จะฟ้อง",
+                situation: "ลูกค้า: 'โทรจิกอยู่ได้ เดี๋ยวจะไปร้องเรียนว่าคุกคาม!'",
+                response: "Collector: 'ต้องขออภัยที่รบกวนครับ เราโทรตามเวลาที่กฎหมายกำหนดเพื่อช่วยรักษาเครดิตให้คุณลูกค้าครับ'"
+            },
+            {
+                pairId: 3,
+                tag: "ขอผลัดไปเรื่อยๆ",
+                situation: "ลูกค้า: 'เดี๋ยวมีเงินแล้วผมโอนให้เองแหละ ไม่ต้องถามวันหรอก'",
+                response: "Collector: 'เพื่อให้ระบบไม่คิดค่าปรับเพิ่ม ขออนุญาตลงนัดเป็นวันที่ 25 หรือสิ้นเดือนนี้ดีครับ?'"
+            },
+            {
+                pairId: 4,
+                tag: "ถามยอดปิดบัญชี",
+                situation: "ลูกค้า: 'ถ้าผมจะปิดยอดทั้งหมดวันนี้เลย มีส่วนลดให้ไหม?'",
+                response: "Collector: 'ยินดีครับ เดี๋ยวผมตรวจสอบสิทธิ์ส่วนลดปิดบัญชีให้ทันที หากชำระภายในวันนี้ครับ'"
+            },
+            {
+                pairId: 5,
+                tag: "บุคคลที่สามรับสาย",
+                situation: "ปลายสาย: 'เขาไม่อยู่บ้าน นี่พี่สาวเขาเอง มีเรื่องหนี้อะไรบอกพี่ได้'",
+                response: "Collector: 'ขออนุญาตฝากชื่อและเบอร์ติดต่อกลับไว้เท่านั้นครับ รบกวนแจ้งให้ติดต่อกลับด้วยนะครับ'"
+            },
+            {
+                pairId: 6,
+                tag: "โต้แย้งดอกเบี้ย",
+                situation: "ลูกค้า: 'ทำไมยอดมันบวมขึ้นขนาดนี้ ดอกเบี้ยคิดผิดหรือเปล่า?'",
+                response: "Collector: 'ยอดคำนวณรายวันตามสัญญาครับ ยิ่งชำระเร็วเท่าไหร่ ดอกเบี้ยจะหยุดเดินทันทีครับ'"
+            }
+        ];
+
+        let selectedSituationId = null;
+        let selectedResponseId = null;
+        let matchedPairIds = new Set();
+        let gameScore = 0;
+        let gameCombo = 0;
+        let gameSeconds = 0;
+        let gameTimerInterval = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initCardMatchingGame() {
+            selectedSituationId = null;
+            selectedResponseId = null;
+            matchedPairIds = new Set();
+            gameScore = 0;
+            gameCombo = 0;
+            gameSeconds = 0;
+
+            clearInterval(gameTimerInterval);
+            document.getElementById('game-timer-display').textContent = '00:00';
+            document.getElementById('game-victory-banner').classList.add('hidden');
+            updateGameStatsUI();
+
+            gameTimerInterval = setInterval(() => {
+                gameSeconds++;
+                const mins = String(Math.floor(gameSeconds / 60)).padStart(2, '0');
+                const secs = String(gameSeconds % 60).padStart(2, '0');
+                document.getElementById('game-timer-display').textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            const shuffledSituations = shuffleArray(cardGamePairs);
+            const shuffledResponses = shuffleArray(cardGamePairs);
+
+            const sitCol = document.getElementById('game-situations-column');
+            sitCol.innerHTML = shuffledSituations.map(item => `
+                <button id="sit-card-${item.pairId}" onclick="selectSituationCard(${item.pairId})"
+                    class="w-full text-left p-4 rounded-2xl bg-obsidian/90 border border-royalVivid/40 hover:border-purple-400 transition-all flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-royalPurple text-purple-200 text-[11px] font-bold">${item.tag}</span>
+                        <p class="text-sm text-white font-medium leading-relaxed">${item.situation}</p>
+                    </div>
+                    <i id="sit-icon-${item.pairId}" class="fa-regular fa-circle text-purple-400 mt-1 shrink-0"></i>
+                </button>
+            `).join('');
+
+            const resCol = document.getElementById('game-responses-column');
+            resCol.innerHTML = shuffledResponses.map(item => `
+                <button id="res-card-${item.pairId}" onclick="selectResponseCard(${item.pairId})"
+                    class="w-full text-left p-4 rounded-2xl bg-obsidian/90 border border-goldPrimary/35 hover:border-goldBright transition-all flex items-start justify-between gap-3">
+                    <p class="text-sm text-slate-200 font-medium leading-relaxed">${item.response}</p>
+                    <i id="res-icon-${item.pairId}" class="fa-regular fa-circle text-goldPrimary mt-1 shrink-0"></i>
+                </button>
+            `).join('');
+        }
+
+        function selectSituationCard(pairId) {
+            if (matchedPairIds.has(pairId)) return;
+            markModuleVisited('cardgame');
+
+            if (selectedSituationId !== null && !matchedPairIds.has(selectedSituationId)) {
+                const prevEl = document.getElementById(`sit-card-${selectedSituationId}`);
+                prevEl.classList.remove('ring-2', 'ring-purple-400', 'bg-royalPurple/50');
+            }
+
+            selectedSituationId = pairId;
+            const currEl = document.getElementById(`sit-card-${pairId}`);
+            currEl.classList.add('ring-2', 'ring-purple-400', 'bg-royalPurple/50');
+
+            evaluateCardMatch();
+        }
+
+        function selectResponseCard(pairId) {
+            if (matchedPairIds.has(pairId)) return;
+            markModuleVisited('cardgame');
+
+            if (selectedResponseId !== null && !matchedPairIds.has(selectedResponseId)) {
+                const prevEl = document.getElementById(`res-card-${selectedResponseId}`);
+                prevEl.classList.remove('ring-2', 'ring-goldBright', 'bg-goldPrimary/15');
+            }
+
+            selectedResponseId = pairId;
+            const currEl = document.getElementById(`res-card-${pairId}`);
+            currEl.classList.add('ring-2', 'ring-goldBright', 'bg-goldPrimary/15');
+
+            evaluateCardMatch();
+        }
+
+        function evaluateCardMatch() {
+            if (selectedSituationId === null || selectedResponseId === null) return;
+
+            const sitId = selectedSituationId;
+            const resId = selectedResponseId;
+            const sitCard = document.getElementById(`sit-card-${sitId}`);
+            const resCard = document.getElementById(`res-card-${resId}`);
+
+            if (sitId === resId) {
+                // Correct match!
+                matchedPairIds.add(sitId);
+                gameCombo++;
+                gameScore += 100 + (gameCombo - 1) * 25;
+
+                [sitCard, resCard].forEach(card => {
+                    card.disabled = true;
+                    card.classList.remove('ring-2', 'ring-purple-400', 'ring-goldBright', 'bg-obsidian/90', 'bg-royalPurple/50', 'bg-goldPrimary/15');
+                    card.classList.add('bg-emerald-950/40', 'border-emerald-500', 'opacity-85');
+                });
+                document.getElementById(`sit-icon-${sitId}`).className = 'fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0';
+                document.getElementById(`res-icon-${resId}`).className = 'fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0';
+
+                selectedSituationId = null;
+                selectedResponseId = null;
+                updateGameStatsUI();
+                showToast(`จับคู่ถูกต้อง! +${100 + (gameCombo - 1) * 25} แต้ม (Combo x${gameCombo})`);
+
+                if (matchedPairIds.size === cardGamePairs.length) {
+                    clearInterval(gameTimerInterval);
+                    const banner = document.getElementById('game-victory-banner');
+                    banner.classList.remove('hidden');
+                    document.getElementById('game-victory-summary').textContent = 
+                        `คุณทำคะแนนรวมได้ ${gameScore} แต้ม ใช้เวลา ${document.getElementById('game-timer-display').textContent} นาที`;
+                }
+            } else {
+                // Wrong match
+                gameCombo = 0;
+                updateGameStatsUI();
+                [sitCard, resCard].forEach(card => {
+                    card.classList.add('animate-shake', 'border-rose-500');
+                });
+                showToast('ยังไม่ตรงสถานการณ์ ลองจับคู่ใหม่อีกครั้ง!', 'info');
+
+                setTimeout(() => {
+                    [sitCard, resCard].forEach(card => {
+                        card.classList.remove('animate-shake', 'border-rose-500', 'ring-2', 'ring-purple-400', 'ring-goldBright', 'bg-royalPurple/50', 'bg-goldPrimary/15');
+                    });
+                    selectedSituationId = null;
+                    selectedResponseId = null;
+                }, 500);
+            }
+        }
+
+        function updateGameStatsUI() {
+            document.getElementById('game-matched-count').textContent = `${matchedPairIds.size} / ${cardGamePairs.length} คู่`;
+            document.getElementById('game-score-display').textContent = gameScore;
+            document.getElementById('game-combo-badge').textContent = `Combo x${gameCombo}`;
+        }
+
+        // =========================================================================
+        // 6. DATA & LOGIC: MEDIA & KNOWLEDGE HUB (VIDEO & ARTICLES)
+        // =========================================================================
+        const defaultMediaItems = [
+            {
+                id: "m1",
+                title: "ศิลปะการเจรจาต่อรองแบบ Win-Win สำหรับนักติดตามหนี้",
+                type: "video",
+                category: "เทคนิคเจรจา",
+                url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                summary: "เรียนรู้การปรับน้ำเสียง การตั้งคำถามปลายเปิด และจิตวิทยาการโน้มน้าวใจให้ลูกค้ายินดีร่วมมือชำระหนี้"
+            },
+            {
+                id: "m2",
+                title: "สรุปสาระสำคัญ พ.ร.บ. การทวงถามหนี้ พ.ศ. 2558 และข้อควรระวัง PDPA",
+                type: "article",
+                category: "กฎหมาย",
+                url: "https://www.bot.or.th",
+                summary: "คู่มือแนวทางปฏิบัติที่ถูกต้องตามกฎหมายของธนาคารแห่งประเทศไทย ช่วงเวลาติดต่อ และข้อห้ามสำคัญ"
+            },
+            {
+                id: "m3",
+                title: "Growth Mindset & การจัดการความเครียดเมื่อเจอสายลูกค้าอารมณ์ร้อน",
+                type: "video",
+                category: "Mindset",
+                url: "https://www.youtube.com/watch?v=9bZkp7q19f0",
+                summary: "เทคนิค Emotional Reset ภายใน 30 วินาทีหลังวางสาย เพื่อให้พร้อมรับมือกับลูกค้ารายถัดไปอย่างมีพลัง"
+            }
+        ];
+
+        let mediaItems = [];
+        let selectedMediaCategory = "ทั้งหมด";
+
+        function loadMediaItems() {
+            const saved = localStorage.getItem(STORAGE_KEY_MEDIA);
+            if (saved) {
+                try {
+                    mediaItems = JSON.parse(saved);
+                    if (!Array.isArray(mediaItems) || mediaItems.length === 0) {
+                        mediaItems = [...defaultMediaItems];
+                    }
+                } catch (e) {
+                    mediaItems = [...defaultMediaItems];
+                }
+            } else {
+                mediaItems = [...defaultMediaItems];
+            }
+        }
+
+        function saveMediaItems() {
+            localStorage.setItem(STORAGE_KEY_MEDIA, JSON.stringify(mediaItems));
+        }
+
+        function extractYoutubeId(url) {
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function toggleMediaAddForm() {
+            document.getElementById('media-add-form-container').classList.toggle('hidden');
+        }
+
+        function handleAddMediaItem(event) {
+            event.preventDefault();
+            const title = document.getElementById('media-input-title').value.trim();
+            const type = document.getElementById('media-input-type').value;
+            const category = document.getElementById('media-input-category').value;
+            const url = document.getElementById('media-input-url').value.trim();
+            const summary = document.getElementById('media-input-summary').value.trim() || "สื่อประกอบการฝึกอบรม KRIANG COLLECTOR ACADEMY";
+
+            const newItem = {
+                id: "m_" + Date.now(),
+                title,
+                type,
+                category,
+                url,
+                summary
+            };
+
+            mediaItems.unshift(newItem);
+            saveMediaItems();
+            markModuleVisited('media');
+
+            event.target.reset();
+            toggleMediaAddForm();
+            renderMediaFilters();
+            renderMediaGrid();
+            showToast('แนบลิงก์สื่อการเรียนรู้เข้าคลังเรียบร้อยแล้ว!');
+        }
+
+        function deleteMediaItem(id) {
+            mediaItems = mediaItems.filter(item => item.id !== id);
+            saveMediaItems();
+            renderMediaFilters();
+            renderMediaGrid();
+            showToast('ลบรายการออกจากคลังแล้ว', 'info');
+        }
+
+        function renderMediaFilters() {
+            const cats = ["ทั้งหมด", "วิดีโอ", "บทความ", "เทคนิคเจรจา", "กฎหมาย", "Mindset", "กรณีศึกษา"];
+            const container = document.getElementById('media-filter-buttons');
+            container.innerHTML = cats.map(cat => `
+                <button onclick="setMediaFilter('${cat}')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        selectedMediaCategory === cat
+                        ? 'gold-gradient-bg text-obsidian shadow-gold-glow'
+                        : 'bg-obsidian text-slate-300 border border-goldPrimary/25 hover:border-goldBright'
+                    }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setMediaFilter(cat) {
+            selectedMediaCategory = cat;
+            markModuleVisited('media');
+            renderMediaFilters();
+            renderMediaGrid();
+        }
+
+        function renderMediaGrid() {
+            const grid = document.getElementById('media-hub-grid');
+            const filtered = mediaItems.filter(item => {
+                if (selectedMediaCategory === "ทั้งหมด") return true;
+                if (selectedMediaCategory === "วิดีโอ") return item.type === "video";
+                if (selectedMediaCategory === "บทความ") return item.type === "article";
+                return item.category === selectedMediaCategory;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full luxury-card rounded-2xl p-10 text-center space-y-2">
+                        <i class="fa-solid fa-film text-3xl text-goldPrimary/60"></i>
+                        <p class="text-white font-heading font-semibold">ยังไม่มีรายการในหมวดหมู่นี้</p>
+                        <p class="text-slate-400 text-sm">คลิกปุ่ม "แนบลิงก์ Video / บทความ" ด้านบนเพื่อเพิ่มเนื้อหาใหม่</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const ytId = item.type === 'video' ? extractYoutubeId(item.url) : null;
+                const thumbnailHtml = ytId 
+                    ? `<div class="relative aspect-video bg-obsidian overflow-hidden border-b border-goldPrimary/20 group">
+                            <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${item.title}" 
+                                onerror="this.src='https://placehold.co/640x360/121216/D4AF37?text=VIDEO+TRAINING'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 bg-obsidian/45 flex items-center justify-center group-hover:bg-obsidian/25 transition-colors">
+                                <div class="w-12 h-12 rounded-full gold-gradient-bg text-obsidian flex items-center justify-center text-lg shadow-gold-glow-strong">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </a>
+                       </div>`
+                    : `<div class="aspect-video bg-gradient-to-br from-royalPurple/70 via-royalDark to-obsidian border-b border-goldPrimary/20 flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian/80 border border-goldPrimary/40 text-goldBright flex items-center justify-center text-2xl mb-2">
+                                <i class="fa-solid ${item.type === 'video' ? 'fa-video' : 'fa-newspaper'}"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldBright">${item.type === 'video' ? 'EXTERNAL VIDEO' : 'TRAINING ARTICLE'}</span>
+                       </div>`;
+
+                return `
+                    <div class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            ${thumbnailHtml}
+                            <div class="p-5 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-royalPurple border border-goldPrimary/30 text-goldBright text-[11px] font-semibold">
+                                        ${item.category}
+                                    </span>
+                                    <button onclick="deleteMediaItem('${item.id}')" title="ลบรายการนี้" class="text-slate-500 hover:text-rose-400 text-xs transition-colors">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-heading text-base font-bold text-white leading-snug line-clamp-2">${item.title}</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="markModuleVisited('media')"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-royalPurple/70 hover:bg-goldPrimary hover:text-obsidian border border-goldPrimary/40 text-goldBright font-heading font-bold text-xs text-center transition-all flex items-center justify-center gap-2">
+                                <span>เปิดดูเนื้อหา</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportMediaJsonForGithub() {
+            const codeSnippet = `const defaultMediaItems = ${JSON.stringify(mediaItems, null, 4)};`;
+            copyScriptText(codeSnippet);
+            showToast('คัดลอกโค้ด defaultMediaItems แล้ว! นำไปวางทับในไฟล์ index.html บน GitHub ได้เลย');
+        }
+
+        // =========================================================================
+        // 7. DATA: ROLEPLAY QUIZ QUESTIONS (BRANDED KRIANG COLLECTOR ACADEMY)
+        // =========================================================================
+        const quizQuestions = [
+            {
+                category: "กฎหมาย & PDPA",
+                scenario: "คุณโทรไปยังเบอร์มือถือของลูกหนี้ชื่อ 'คุณวิชัย' แต่มีผู้หญิงรับสายและแจ้งว่าเป็นภรรยาของคุณวิชัย โดยคุณวิชัยกำลังอาบน้ำอยู่ คุณควรปฏิบัติอย่างไร?",
+                options: [
+                    "แจ้งภรรยาว่าคุณวิชัยค้างชำระสินเชื่อ 2 งวด ยอด 8,500 บาท ให้ช่วยชำระแทนได้เลย",
+                    "แจ้งชื่อผู้ติดต่อและเบอร์โทรกลับ เพื่อให้คุณวิชัยติดต่อกลับ โดยไม่เปิดเผยเรื่องหนี้หรือชื่อบริษัททวงถามหนี้",
+                    "ซักถามภรรยาว่าคุณวิชัยทำงานที่ไหนและมีรายได้เท่าไหร่เพื่อประเมินความสามารถในการจ่าย",
+                    "วางสายทันทีโดยไม่พูดอะไร แล้วโทรซ้ำทุกๆ 5 นาทีจนกว่าคุณวิชัยจะรับสาย"
+                ],
+                correctIndex: 1,
+                explanation: "ตาม พ.ร.บ. การทวงถามหนี้ มาตรา 8 ห้ามเปิดเผยความเป็นหนี้แก่บุคคลอื่นที่ไม่ใช่ลูกหนี้ หากบุคคลอื่นรับสาย ให้แจ้งเพียงชื่อและเบอร์ติดต่อกลับเท่านั้น"
+            },
+            {
+                category: "ช่วงเวลาติดต่อตามกฎหมาย",
+                scenario: "วันนี้ตรงกับ 'วันเสาร์' คุณมีรายชื่อลูกค้าที่ยังติดต่อไม่ได้ในระบบ คุณสามารถโทรติดตามทวงถามหนี้ได้ในช่วงเวลาใด?",
+                options: [
+                    "08.00 – 20.00 น. เหมือนวันจันทร์ถึงศุกร์",
+                    "09.00 – 21.00 น. เพราะเป็นวันหยุดลูกค้าอยู่บ้าน",
+                    "08.00 – 18.00 น. เท่านั้น",
+                    "ห้ามโทรติดตามทวงถามหนี้ในวันเสาร์และวันอาทิตย์ทุกกรณี"
+                ],
+                correctIndex: 2,
+                explanation: "ตาม พ.ร.บ. การทวงถามหนี้ วันจันทร์-ศุกร์ ติดต่อได้ 08.00-20.00 น. ส่วนวันเสาร์-อาทิตย์ และวันหยุดราชการ ติดต่อได้ 08.00-18.00 น. เท่านั้น"
+            },
+            {
+                category: "การรับมือข้อโต้แย้ง (Empathy & Negotiation)",
+                scenario: "ลูกค้าพูดด้วยน้ำเสียงเครียดว่า 'ช่วงนี้ร้านขายของไม่ดีเลย หมุนเงินไม่ทันจริงๆ คงยังจ่ายยอดเต็ม 12,000 บาทไม่ได้' คำตอบใดเหมาะสมที่สุด?",
+                options: [
+                    "ถ้าจ่ายไม่ได้ก็ต้องไปหยิบยืมญาติมาก่อนครับ ไม่งั้นบัญชีจะถูกส่งฝ่ายกฎหมายทันที",
+                    "เข้าใจสถานการณ์เลยครับ/ค่ะ เพื่อไม่ให้ดอกเบี้ยสะสมเพิ่ม วันนี้คุณลูกค้าพอมีกำลังแบ่งชำระเข้ามาบางส่วนสัก 4,000-5,000 บาท เพื่อรักษาสถานะบัญชีก่อนได้ไหมครับ/คะ?",
+                    "งั้นไม่เป็นไรครับ มีเมื่อไหร่ค่อยโอนเข้ามาก็ได้ครับ สวัสดีครับ",
+                    "ทำไมคุณไม่วางแผนการเงินให้ดีตั้งแต่แรกครับ ตอนนี้เลยเดือดร้อนกันหมด"
+                ],
+                correctIndex: 1,
+                explanation: "การใช้ Empathy แสดงความเข้าใจควบคู่กับการเจรจาทางออก (Partial Payment) ช่วยลดแรงต้านของลูกค้าและรักษาโอกาสในการเก็บเงินได้จริง"
+            },
+            {
+                category: "การปิดการเจรจา (Commitment & PTP)",
+                scenario: "ลูกค้าตอบตกลงว่า 'โอเคครับ เดี๋ยวสิ้นเดือนนี้ผมจะโอนเงินเข้าไปให้' คุณควรทำอย่างไรต่อเพื่อสร้าง PTP ที่สมบูรณ์?",
+                options: [
+                    "ขอบคุณลูกค้าและรีบวางสายทันทีเพื่อไปโทรเคสถัดไป",
+                    "ทวนยอดเงินที่แน่นอน ระบุวันที่ชัดเจน (เช่น วันที่ 30) เวลาที่จะชำระ และช่องทางการโอนเงิน พร้อมส่ง SMS ยืนยัน",
+                    "บอกว่าสิ้นเดือนช้าเกินไป ให้โอนพรุ่งนี้เท่านั้นไม่งั้นไม่รับเรื่อง",
+                    "ขอรหัสผ่าน Mobile Banking ของลูกค้าเพื่อช่วยทำรายการโอนให้"
+                ],
+                correctIndex: 1,
+                explanation: "คำรับปากที่ดี (Specific PTP) ต้องประกอบด้วย 4 องค์ประกอบ: จำนวนเงินที่ชัดเจน + วันที่แน่นอน + เวลา + ช่องทางการชำระ เพื่อลดโอกาสผิดนัด"
+            },
+            {
+                category: "การควบคุมอารมณ์ & จริยธรรม",
+                scenario: "ลูกค้าโมโหและต่อว่าด้วยถ้อยคำรุนแรงเรื่องการโทรติดตาม คุณควรตอบสนองอย่างไร?",
+                options: [
+                    "ต่อว่ากลับเพื่อปกป้องศักดิ์ศรีของตนเองและบริษัท",
+                    "ขู่ลูกค้าว่าจะบันทึกเสียงไว้ฟ้องหมิ่นประมาทและประจานในโซเชียล",
+                    "รักษาความสงบ ใช้น้ำเสียงสุภาพ นิ่ง มั่นคง ขออภัยหากทำให้ไม่สบายใจ และดึงบทสนทนากลับมาที่การช่วยแก้ไขปัญหาบัญชี",
+                    "แกล้งทำเป็นไม่ได้ยินแล้วพูดสคริปต์ต่อไปเรื่อยๆ จนจบ"
+                ],
+                correctIndex: 2,
+                explanation: "นักเจรจามืออาชีพต้องควบคุมอารมณ์ได้เสมอ (Emotional Intelligence) ไม่ตอบโต้ด้วยอารมณ์ และดึงคู่สนทนากลับสู่เป้าหมายการแก้ปัญหา"
+            }
+        ];
+
+        // =========================================================================
+        // 8. SHARED UTILITIES, PROGRESS TRACKING & RENDERERS
+        // =========================================================================
+        let activeStepId = 1;
+        let selectedScriptCategory = "ทั้งหมด";
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        const visitedModules = new Set(['overview']);
+        function markModuleVisited(moduleKey) {
+            visitedModules.add(moduleKey);
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const totalMilestones = 10;
+            const percent = Math.min(100, Math.round((visitedModules.size / totalMilestones) * 100));
+            document.getElementById('global-progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-percent-text').textContent = `${percent}%`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const iconClass = type === 'success' ? 'fa-circle-check text-goldBright' : 'fa-circle-info text-purple-300';
+            toast.className = 'pointer-events-auto flex items-center gap-3 bg-royalDark border border-goldPrimary/50 text-white px-4 py-3 rounded-xl shadow-gold-glow text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function copyScriptText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกข้อความลงคลิปบอร์ดเรียบร้อยแล้ว!');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง', 'info');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Render Module 1: 5 Steps
+        function renderStepsNav() {
+            const navContainer = document.getElementById('steps-nav');
+            navContainer.innerHTML = negotiationSteps.map(step => {
+                const isActive = step.id === activeStepId;
+                return `
+                    <button onclick="selectStep(${step.id})" 
+                        class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${
+                            isActive 
+                            ? 'bg-gradient-to-br from-royalPurple to-royalDark border-goldBright shadow-gold-glow' 
+                            : 'bg-royalDark/70 border-goldPrimary/20 hover:border-goldPrimary/50'
+                        }">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold ${
+                                isActive ? 'gold-gradient-bg text-obsidian' : 'bg-obsidian text-goldBright border border-goldPrimary/30'
+                            }">${step.id}</span>
+                            <i class="fa-solid ${step.icon} ${isActive ? 'text-goldBright' : 'text-slate-500'}"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider ${isActive ? 'text-goldBright' : 'text-slate-400'} font-semibold">${step.shortTitle}</p>
+                            <p class="font-heading text-sm font-bold text-white mt-0.5 line-clamp-1">${step.thaiTitle.replace(/^\d+\.\s*/, '')}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderStepDetail() {
+            const step = negotiationSteps.find(s => s.id === activeStepId);
+            const container = document.getElementById('step-detail-container');
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-goldPrimary/20 pb-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl gold-gradient-bg text-obsidian flex items-center justify-center text-2xl shrink-0 shadow-gold-glow">
+                                <i class="fa-solid ${step.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-goldBright">STEP 0${step.id} • ${step.shortTitle}</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">${step.thaiTitle}</h3>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="selectStep(${step.id > 1 ? step.id - 1 : 5})" class="p-2.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-goldBright hover:bg-royalPurple transition-colors" title="ขั้นตอนก่อนหน้า">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <button onclick="selectStep(${step.id < 5 ? step.id + 1 : 1})" class="p-2.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-goldBright hover:bg-royalPurple transition-colors" title="ขั้นตอนถัดไป">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/70 border border-goldPrimary/20 rounded-2xl p-4 sm:p-5">
+                        <p class="text-sm sm:text-base text-slate-200"><strong class="text-goldBright">เป้าหมายสำคัญ:</strong> ${step.goal}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
+                            <h4 class="font-heading font-bold text-emerald-400 flex items-center gap-2 text-base">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>สิ่งที่ควรปฏิบัติ (Do's)</span>
+                            </h4>
+                            <ul class="space-y-2.5 text-sm text-slate-300">
+                                ${step.dos.map(item => `<li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-rose-950/20 border border-rose-500/30 rounded-2xl p-5 space-y-3">
+                            <h4 class="font-heading font-bold text-rose-400 flex items-center gap-2 text-base">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                <span>ข้อห้ามเด็ดขาด (Don'ts)</span>
+                            </h4>
+                            <ul class="space-y-2.5 text-sm text-slate-300">
+                                ${step.donts.map(item => `<li class="flex items-start gap-2.5"><span class="text-rose-400 mt-0.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-royalPurple/50 to-obsidian border border-goldPrimary/40 rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-goldBright flex items-center gap-2">
+                                <i class="fa-solid fa-quote-left"></i>
+                                ตัวอย่างประโยคสนทนามาตรฐาน
+                            </span>
+                            <button onclick='copyScriptText(${JSON.stringify(step.sampleScript)})' class="px-3 py-1.5 rounded-lg bg-obsidian hover:bg-goldPrimary hover:text-obsidian border border-goldPrimary/40 text-goldBright text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>คัดลอกประโยค</span>
+                            </button>
+                        </div>
+                        <p class="text-white text-sm sm:text-base leading-relaxed italic">"${step.sampleScript}"</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectStep(id) {
+            activeStepId = id;
+            markModuleVisited('steps');
+            renderStepsNav();
+            renderStepDetail();
+        }
+
+        // Render Module 2: Objection Playbook
+        function renderScriptFilters() {
+            const categories = ["ทั้งหมด", ...new Set(objectionScripts.map(s => s.category))];
+            const container = document.getElementById('script-filter-buttons');
+            container.innerHTML = categories.map(cat => {
+                const isSelected = cat === selectedScriptCategory;
+                return `
+                    <button onclick="setScriptCategory('${cat}')" 
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                            isSelected 
+                            ? 'gold-gradient-bg text-obsidian font-bold shadow-gold-glow' 
+                            : 'bg-obsidian text-slate-300 border border-goldPrimary/25 hover:border-goldBright hover:text-goldBright'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setScriptCategory(cat) {
+            selectedScriptCategory = cat;
+            markModuleVisited('scripts');
+            renderScriptFilters();
+            renderScriptsGrid();
+        }
+
+        function renderScriptsGrid() {
+            const searchQuery = document.getElementById('script-search-input').value.trim().toLowerCase();
+            const filtered = objectionScripts.filter(item => {
+                const matchesCat = selectedScriptCategory === "ทั้งหมด" || item.category === selectedScriptCategory;
+                const matchesSearch = !searchQuery || 
+                    item.category.toLowerCase().includes(searchQuery) ||
+                    item.situation.toLowerCase().includes(searchQuery) ||
+                    item.goodScript.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            const grid = document.getElementById('scripts-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full luxury-card rounded-2xl p-10 text-center space-y-2">
+                        <i class="fa-solid fa-folder-open text-3xl text-goldPrimary/60"></i>
+                        <p class="text-white font-heading font-semibold">ไม่พบสคริปต์ที่ตรงกับคำค้นหา</p>
+                        <p class="text-slate-400 text-sm">ลองเปลี่ยนคำค้นหาหรือเลือกดูหมวดหมู่ทั้งหมด</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-royalPurple border border-goldPrimary/35 text-goldBright text-xs font-semibold">
+                                ${item.category}
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-white">${item.situation}</h3>
+
+                        <div class="bg-rose-950/25 border border-rose-500/30 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-rose-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                <span>คำพูดที่ไม่ควรใช้ (Ineffective)</span>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">"${item.badScript}"</p>
+                        </div>
+
+                        <div class="bg-emerald-950/25 border border-emerald-500/35 rounded-xl p-4 space-y-1.5">
+                            <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>คำพูดระดับมืออาชีพ (Winning Script)</span>
+                            </div>
+                            <p class="text-white text-sm leading-relaxed font-medium">"${item.goodScript}"</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-goldPrimary/15 flex justify-end">
+                        <button onclick='copyScriptText(${JSON.stringify(item.goodScript)})' 
+                            class="gold-gradient-bg text-obsidian font-heading font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-gold-glow hover:shadow-gold-glow-strong transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>คัดลอกสคริปต์ (Copy)</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function acknowledgeCompliance() {
+            markModuleVisited('compliance');
+            const btn = document.getElementById('compliance-ack-btn');
+            btn.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>ยืนยันรับทราบมาตรฐานเรียบร้อยแล้ว</span>`;
+            btn.classList.remove('gold-gradient-bg', 'text-obsidian');
+            btn.classList.add('bg-emerald-600', 'text-white');
+            showToast('บันทึกการรับทราบข้อปฏิบัติตามกฎหมาย & PDPA เรียบร้อยแล้ว');
+        }
+
+        // Quiz Logic
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            quizAnswered = false;
+
+            document.getElementById('quiz-question-badge').textContent = `คำถามที่ ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-category-tag').textContent = `หมวด: ${q.category}`;
+            document.getElementById('quiz-current-score').textContent = quizScore;
+            document.getElementById('quiz-scenario-text').textContent = q.scenario;
+
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.classList.add('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.add('hidden');
+            nextBtn.classList.remove('inline-flex');
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="handleQuizAnswer(${idx})" id="quiz-opt-${idx}"
+                    class="w-full text-left p-4 rounded-2xl bg-obsidian/90 border border-goldPrimary/25 hover:border-goldBright hover:bg-royalPurple/40 transition-all flex items-start gap-3.5 group">
+                    <span class="w-8 h-8 rounded-lg bg-royalDark border border-goldPrimary/40 text-goldBright font-heading font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-goldPrimary group-hover:text-obsidian transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-slate-200 text-sm sm:text-base leading-relaxed pt-1">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            markModuleVisited('quiz');
+
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = selectedIdx === q.correctIndex;
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-current-score').textContent = quizScore;
+            }
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-goldBright', 'hover:bg-royalPurple/40');
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('border-goldPrimary/25', 'bg-obsidian/90');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-950/40');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-goldPrimary/25', 'bg-obsidian/90');
+                    btn.classList.add('border-rose-500', 'bg-rose-950/40');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            const feedbackIcon = document.getElementById('quiz-feedback-icon');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackExplanation = document.getElementById('quiz-feedback-explanation');
+
+            feedbackBox.classList.remove('hidden', 'border-emerald-500/50', 'bg-emerald-950/30', 'border-rose-500/50', 'bg-rose-950/30');
+            if (isCorrect) {
+                feedbackBox.classList.add('border-emerald-500/50', 'bg-emerald-950/30');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+                feedbackTitle.textContent = 'ยอดเยี่ยม! คุณเลือกแนวทางได้อย่างมืออาชีพ';
+                feedbackTitle.className = 'font-heading font-bold text-base text-emerald-300';
+            } else {
+                feedbackBox.classList.add('border-rose-500/50', 'bg-rose-950/30');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation text-rose-400"></i>';
+                feedbackTitle.textContent = 'ยังไม่ถูกต้อง ลองดูเหตุผลประกอบด้านล่าง';
+                feedbackTitle.className = 'font-heading font-bold text-base text-rose-300';
+            }
+            feedbackExplanation.textContent = q.explanation;
+            feedbackExplanation.className = 'text-sm leading-relaxed text-slate-200';
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            const nextBtnText = document.getElementById('quiz-next-btn-text');
+            nextBtnText.textContent = currentQuizIndex < quizQuestions.length - 1 ? 'คำถามข้อถัดไป' : 'ดูผลคะแนนและรับเกียรติบัตร';
+            nextBtn.classList.remove('hidden');
+            nextBtn.classList.add('inline-flex');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result-container').classList.remove('hidden');
+
+            document.getElementById('final-score-display').textContent = quizScore;
+            document.getElementById('certificate-score-text').textContent = `${quizScore} / ${quizQuestions.length}`;
+
+            const gradeBadge = document.getElementById('final-grade-badge');
+            if (quizScore === 5) {
+                gradeBadge.textContent = 'ระดับ: Master Negotiator (ยอดเยี่ยมสมบูรณ์แบบ)';
+            } else if (quizScore >= 3) {
+                gradeBadge.textContent = 'ระดับ: Certified Collector (ผ่านเกณฑ์มาตรฐาน)';
+            } else {
+                gradeBadge.textContent = 'ระดับ: Trainee (แนะนำให้ทบทวนเนื้อหาและลองทดสอบอีกครั้ง)';
+            }
+
+            const today = new Date();
+            const thaiDate = today.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('certificate-date').textContent = `วันที่ออกใบรับรอง: ${thaiDate}`;
+        }
+
+        function updateCertificateName() {
+            const nameVal = document.getElementById('trainee-name-input').value.trim();
+            if (!nameVal) {
+                showToast('กรุณากรอกชื่อ-นามสกุลก่อนกดแสดงชื่อ', 'info');
+                return;
+            }
+            document.getElementById('certificate-holder-name').textContent = nameVal;
+            showToast('อัปเดตชื่อบนเกียรติบัตรเรียบร้อยแล้ว!');
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // KPI Calculator
+        function calculateKpiTargets() {
+            const monthlyTarget = parseFloat(document.getElementById('calc-monthly-target').value) || 0;
+            const avgTicket = parseFloat(document.getElementById('calc-avg-ticket').value) || 1;
+            const workingDays = parseFloat(document.getElementById('calc-working-days').value) || 1;
+            const closingRate = parseFloat(document.getElementById('calc-closing-rate').value) || 1;
+
+            const dailyAmount = Math.ceil(monthlyTarget / workingDays);
+            const dailyClosedCases = Math.max(1, Math.ceil(dailyAmount / avgTicket));
+            const dailyContactsNeeded = Math.max(dailyClosedCases, Math.ceil(dailyClosedCases / (closingRate / 100)));
+            const dailyCallsNeeded = Math.max(dailyContactsNeeded, Math.ceil(dailyContactsNeeded / 0.4));
+
+            document.getElementById('res-daily-amount').textContent = `฿${dailyAmount.toLocaleString('th-TH')}`;
+            document.getElementById('res-daily-closed').textContent = `${dailyClosedCases.toLocaleString('th-TH')} เคส`;
+            document.getElementById('res-daily-contacts').textContent = `${dailyContactsNeeded.toLocaleString('th-TH')} สาย`;
+            document.getElementById('res-daily-calls').textContent = `${dailyCallsNeeded.toLocaleString('th-TH')} สาย`;
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION ON DOM LOAD
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthSession();
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            document.getElementById('script-search-input').addEventListener('input', () => {
+                markModuleVisited('scripts');
+                renderScriptsGrid();
+            });
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        if (id === 'overview') markModuleVisited('overview');
+                        if (id === 'module-smartsmile') markModuleVisited('smartsmile');
+                        if (id === 'module-steps') markModuleVisited('steps');
+                        if (id === 'module-scripts') markModuleVisited('scripts');
+                        if (id === 'module-voice') markModuleVisited('voice');
+                        if (id === 'module-cardgame') markModuleVisited('cardgame');
+                        if (id === 'module-audiocases') markModuleVisited('audiocases');
+                        if (id === 'module-media') markModuleVisited('media');
+                        if (id === 'module-compliance') markModuleVisited('compliance');
+                        if (id === 'module-quiz') markModuleVisited('quiz');
+                        if (id === 'module-kpi') markModuleVisited('kpi');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            ['overview', 'module-smartsmile', 'module-steps', 'module-scripts', 'module-voice', 'module-cardgame', 'module-audiocases', 'module-media', 'module-compliance', 'module-quiz', 'module-kpi'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) sectionObserver.observe(el);
+            });
+
+            // Initialize all modules
+            renderSmartSmileModule();
+            renderFourCModule();
+            renderStepsNav();
+            renderStepDetail();
+            renderScriptFilters();
+            renderScriptsGrid();
+            initSpeechRecognition();
+            renderVoiceScenario();
+            initCardMatchingGame();
+            loadAudioCases();
+            renderAudioFilters();
+            renderAudioCasesGrid();
+            loadMediaItems();
+            renderMediaFilters();
+            renderMediaGrid();
+            renderQuizQuestion();
+            calculateKpiTargets();
+            updateProgressBar();
+        });
+    </script>
+</body>
+</html>
